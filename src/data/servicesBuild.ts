@@ -94,7 +94,7 @@ export const SERVICES_BUILD: Service[] = [
       { q: "Will my website rank on Google automatically?", a: "No. A good website gives you the technical foundation and on-page SEO, but ranking requires ongoing SEO work. You can add SEO as a monthly service or do it in-house." },
     ],
     work: ["onkar-home-solution", "indian-hospital", "95-funding-solution", "gurukul-computer-institute"],
-    image: "/images/work-home.jpg",
+    image: "https://www.smartosc.com/wp-content/uploads/2023/12/website-development-software-01-e1703217899232.png",
   },
   {
     slug: "app-development",
