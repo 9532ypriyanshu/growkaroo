@@ -1,0 +1,40 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import { Navbar } from "./Navbar";
+import { Footer } from "./Footer";
+import { Floating } from "./Floating";
+import { SearchPalette } from "./SearchPalette";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
+  return null;
+};
+
+export const Layout = ({ children }: { children: ReactNode }) => {
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-ink text-bone">
+      <ScrollToTop />
+      <Navbar onSearch={() => setSearchOpen(true)} />
+      <main className="pb-16 lg:pb-0">{children}</main>
+      <Footer />
+      <Floating />
+      <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </div>
+  );
+};

@@ -1,0 +1,49 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { QuoteProvider } from "./components/QuoteContext";
+import { Layout } from "./components/Layout";
+import Home from "./pages/Home";
+import Services from "./pages/Services";
+import ServiceDetail from "./pages/ServiceDetail";
+import Work from "./pages/Work";
+import WorkDetail from "./pages/WorkDetail";
+import Pricing from "./pages/Pricing";
+import About from "./pages/About";
+import Reviews from "./pages/Reviews";
+import Tech from "./pages/Tech";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
+import Faq from "./pages/Faq";
+import Contact from "./pages/Contact";
+import Careers from "./pages/Careers";
+import Legal from "./pages/Legal";
+import NotFound from "./pages/NotFound";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <QuoteProvider>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/work/:slug" element={<WorkDetail />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/reviews" element={<Reviews />} />
+            <Route path="/tech" element={<Tech />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/privacy" element={<Legal type="privacy" />} />
+            <Route path="/terms" element={<Legal type="terms" />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Layout>
+      </QuoteProvider>
+    </BrowserRouter>
+  );
+}
