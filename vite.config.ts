@@ -10,8 +10,19 @@ export default defineConfig(async ({ mode }) => {
     tailwindcss(),
     Sitemap({
       hostname: 'https://growkaroo.in',
-      // Agar aapke routes React Router (App.jsx) mein hain, to yahan unki list daal sakte hain:
-      // dynamicRoutes: ['/about', '/services', '/contact', '/pricing'],
+      dynamicRoutes: [
+        '/about',
+        '/blog',
+        '/careers',
+        '/contact',
+        '/faq',
+        '/legal',
+        '/pricing',
+        '/reviews',
+        '/services',
+        '/tech',
+        '/work',
+      ],
     }),
   ];
 
