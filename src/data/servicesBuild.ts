@@ -443,6 +443,6 @@ export const SERVICES_BUILD: Service[] = [
       { q: "Do I need a website for this?", a: "A landing page is included in the service, so you do not need a full website to start. A full website helps trust and SEO, but the funnel can run independently." },
     ],
     work: ["gurukul-computer-institute", "95-funding-solution", "onkar-home-solution"],
-    image: "https://fixyr.com/wp-content/uploads/2022/12/lead-generation-1-blog-header-1-1024x576.png",
+    image: "https://smarketingcloud.com/wp-content/uploads/2023/10/Sales-lead-generation-process.jpeg",
   },
 ];
