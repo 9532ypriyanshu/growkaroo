@@ -1,29 +1,12 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import Sitemap from 'vite-plugin-sitemap'
 
 // https://vite.dev/config/
 export default defineConfig(async ({ mode }) => {
   const plugins = [
     react(),
     tailwindcss(),
-    Sitemap({
-      hostname: 'https://growkaroo.in',
-      dynamicRoutes: [
-        '/about',
-        '/blog',
-        '/careers',
-        '/contact',
-        '/faq',
-        '/legal',
-        '/pricing',
-        '/reviews',
-        '/services',
-        '/tech',
-        '/work',
-      ],
-    }),
   ];
 
   try {
