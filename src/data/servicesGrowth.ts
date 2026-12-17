@@ -96,7 +96,7 @@ export const SERVICES_GROWTH: Service[] = [
       { q: "Do you lock me into a long contract?", a: "Monthly plans can be cancelled with 30 days' notice. We recommend at least 3 months so results are measurable." },
     ],
     work: ["onkar-home-solution", "indian-hospital", "95-funding-solution", "gurukul-computer-institute"],
-    image: "/images/about-team.jpg",
+    image: "https://static.vecteezy.com/system/resources/thumbnails/023/517/333/small/digital-marketing-internet-marketing-and-digital-marketing-background-photo.jpg",
   },
   {
     slug: "social-media",
@@ -180,7 +180,7 @@ export const SERVICES_GROWTH: Service[] = [
       { q: "How do you measure success?", a: "Reach, engagement rate, saves, profile visits, website clicks and DM enquiries. We do not report follower count as the main success metric." },
     ],
     work: ["onkar-home-solution", "gurukul-computer-institute"],
-    image: "/images/production.jpg",
+    image: "https://static.vecteezy.com/system/resources/thumbnails/014/241/894/small/social-media-new-gradient-text-effect-typography-design-free-vector.jpg",
   },
   {
     slug: "whatsapp-marketing",
@@ -266,7 +266,7 @@ export const SERVICES_GROWTH: Service[] = [
       { q: "Can you connect WhatsApp to my CRM or website?", a: "Yes. We connect WhatsApp to Zoho, HubSpot, Google Sheets or your website forms so leads flow into one place automatically." },
     ],
     work: ["onkar-home-solution", "gurukul-computer-institute"],
-    image: "/images/contact.jpg",
+    image: "https://www.interakt.shop/wp-content/uploads/2024/11/WhatsApp-Marketing-Software-1200x675.png",
   },
   {
     slug: "video-photo-production",
@@ -349,7 +349,7 @@ export const SERVICES_GROWTH: Service[] = [
       { q: "Who owns the footage?", a: "You do. Final deliverables and, if purchased, raw footage are yours to reuse anywhere." },
     ],
     work: ["onkar-home-solution", "gurukul-computer-institute"],
-    image: "/images/production.jpg",
+    image: "https://d9pfvpeevxz0y.cloudfront.net/blog/wp-content/uploads/2020/12/Blog_121720-1200x673.jpg",
   },
   {
     slug: "graphic-design",
@@ -431,6 +431,6 @@ export const SERVICES_GROWTH: Service[] = [
       { q: "Can my team edit templates themselves?", a: "Yes — we can deliver editable Canva templates so your team can change text and images without design software." },
     ],
     work: ["onkar-home-solution", "indian-hospital", "gurukul-computer-institute"],
-    image: "/images/design.jpg",
+    image: "https://cdn.colorexpertsbd.com/wp-content/uploads/2023/12/Art-and-Illustration-for-Graphic-Design-Example-3.webp",
   },
 ];

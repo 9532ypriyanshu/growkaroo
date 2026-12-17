@@ -273,7 +273,7 @@ export const SERVICES_BUILD: Service[] = [
       { q: "What happens if I stop SEO?", a: "Your existing rankings do not vanish overnight, but competitors keep publishing and improving. Most clients see gradual decline over 6–12 months. We recommend at least a light maintenance plan." },
     ],
     work: ["onkar-home-solution", "indian-hospital"],
-    image: "/images/work-finance.jpg",
+    image: "https://www.ionos.com/digitalguide/fileadmin/DigitalGuide/Teaser/black-hat-t.jpg",
   },
   {
     slug: "meta-ads",
@@ -359,7 +359,7 @@ export const SERVICES_BUILD: Service[] = [
       { q: "Do you run Google Ads too?", a: "Yes, as an add-on. Google Search ads work well for high-intent queries, and we often combine both for full coverage." },
     ],
     work: ["onkar-home-solution", "gurukul-computer-institute", "95-funding-solution"],
-    image: "/images/contact.jpg",
+    image: "https://imgproxy.divecdn.com/G0Ke62R6kkrjvKRuj98i2MbkxSAobKops4y1JvQHLXk/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9mYl9zZWN1cml0eV81LnBuZw==.webp",
   },
   {
     slug: "lead-generation",
@@ -443,6 +443,6 @@ export const SERVICES_BUILD: Service[] = [
       { q: "Do I need a website for this?", a: "A landing page is included in the service, so you do not need a full website to start. A full website helps trust and SEO, but the funnel can run independently." },
     ],
     work: ["gurukul-computer-institute", "95-funding-solution", "onkar-home-solution"],
-    image: "/images/work-education.jpg",
+    image: "https://fixyr.com/wp-content/uploads/2022/12/lead-generation-1-blog-header-1-1024x576.png",
   },
 ];
