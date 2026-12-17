@@ -187,7 +187,7 @@ export const SERVICES_BUILD: Service[] = [
       { q: "What happens after launch?", a: "Every build includes a support window for fixes. After that you can take our maintenance plan or hand the code to your own developer — it is documented and standard." },
     ],
     work: ["gurukul-computer-institute", "indian-hospital"],
-    image: "/images/design.jpg",
+    image: "https://8dwebs.com/img/services/mob.webp",
   },
   {
     slug: "seo",
