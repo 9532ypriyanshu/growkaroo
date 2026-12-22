@@ -58,7 +58,7 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    `flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold transition xl:px-4 ${
                       isActive ? "bg-white/10 text-bone" : "text-ash hover:text-bone"
                     }`
                   }
@@ -67,12 +67,31 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
                   <Icon name="chevron-down" className={`h-3.5 w-3.5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
                 </NavLink>
               </div>
+            ) : item.to === "/careers" ? (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                aria-label="Careers — we are hiring"
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm font-bold transition xl:px-4 ${
+                    isActive
+                      ? "border-mint bg-mint/20 text-bone"
+                      : "border-mint/45 bg-mint/[0.08] text-bone hover:border-mint hover:bg-mint/15"
+                  }`
+                }
+              >
+                <span className="live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />
+                {item.label}
+                <span className="hidden rounded-full bg-mint px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-ink xl:inline">
+                  Hiring
+                </span>
+              </NavLink>
             ) : (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `rounded-full px-4 py-2 text-sm font-semibold transition ${isActive ? "bg-white/10 text-bone" : "text-ash hover:text-bone"}`
+                  `rounded-full px-2.5 py-2 text-sm font-semibold transition xl:px-4 ${isActive ? "bg-white/10 text-bone" : "text-ash hover:text-bone"}`
                 }
               >
                 {item.label}
@@ -85,7 +104,7 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
           <button
             onClick={onSearch}
             aria-label="Search the site"
-            className="hidden h-10 items-center gap-2 rounded-full border border-white/12 px-3.5 text-xs font-semibold text-ash transition hover:border-white/30 hover:text-bone sm:flex"
+            className="hidden h-10 items-center gap-2 rounded-full border border-white/12 px-3.5 text-xs font-semibold text-ash transition hover:border-white/30 hover:text-bone xl:flex"
           >
             <Icon name="search" className="h-4 w-4" />
             <span className="hidden xl:inline">Search</span>
