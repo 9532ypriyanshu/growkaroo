@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { Floating } from "./Floating";
+import { GrowAI } from "./GrowAI";
 import { SearchPalette } from "./SearchPalette";
 
 const ScrollToTop = () => {
@@ -34,6 +35,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
       <main className="pb-16 lg:pb-0">{children}</main>
       <Footer />
       <Floating />
+      <GrowAI />
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );

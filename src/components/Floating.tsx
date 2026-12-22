@@ -33,7 +33,7 @@ export const Floating = () => {
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-24 right-6 z-40 hidden h-12 w-12 place-items-center rounded-full border border-white/15 bg-coal text-bone transition hover:border-brand hover:bg-brand sm:grid"
+          className="fixed bottom-[176px] right-6 z-40 hidden h-12 w-12 place-items-center rounded-full border border-white/15 bg-coal text-bone transition hover:border-brand hover:bg-brand sm:grid"
         >
           <Icon name="arrow-up" className="h-4 w-4" />
         </button>

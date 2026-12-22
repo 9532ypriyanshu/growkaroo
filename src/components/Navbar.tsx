@@ -202,10 +202,15 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
                   <NavLink
                     to={item.to}
                     className={({ isActive }) =>
-                      `display block py-2 text-4xl font-black tracking-[-0.04em] ${isActive ? "text-brand" : "text-bone"}`
+                      `display flex items-center gap-3 py-2 text-4xl font-black tracking-[-0.04em] ${isActive ? "text-brand" : "text-bone"}`
                     }
                   >
                     {item.label}
+                    {item.to === "/careers" && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-mint/45 bg-mint/[0.08] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-mint">
+                        <span className="live-dot h-1.5 w-1.5 rounded-full bg-mint" /> Hiring
+                      </span>
+                    )}
                   </NavLink>
                 </motion.div>
               ))}
