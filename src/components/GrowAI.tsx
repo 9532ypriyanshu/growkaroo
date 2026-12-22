@@ -238,12 +238,9 @@ export const GrowAI = () => {
                   <p className="mt-1.5">
                     Live AI model (free open-source) chahiye to <b className="text-bone">backend endpoint <span className="font-mono">/api/growai</span></b> on karna hoga (Vercel function repo me included hai). API key sirf server env me rahegi — <b className="text-bone">browser me kabhi expose nahi hogi</b> (koi <span className="font-mono">VITE_</span> key nahi).
                   </p>
-                  <p className="mt-1.5">Poori details <b className="text-bone">GROWAI-SETUP.md</b> me hain — updated project ZIP me included hai. Email: {EMAIL} · WhatsApp: {PHONE_DISPLAY}</p>
-                  <a href="/downloads/growkaroo-updated.zip" download className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-[11px] font-bold text-white hover:bg-brand-600">
-                    <Icon name="arrow-right" className="h-3.5 w-3.5" /> Download updated project ZIP
-                  </a>
+                  <p className="mt-1.5">Poori details <b className="text-bone">GROWAI-SETUP.md</b> me hain. Email: {EMAIL} · WhatsApp: {PHONE_DISPLAY}</p>
                   {location.pathname !== "/careers" && (
-                    <Link to="/careers" onClick={() => setOpen(false)} className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-2 text-[11px] font-bold text-bone hover:bg-white/10">
+                    <Link to="/careers" onClick={() => setOpen(false)} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-2 text-[11px] font-bold text-bone hover:bg-white/10">
                       Careers page
                     </Link>
                   )}

@@ -303,35 +303,6 @@ export default function Careers() {
           </div>
         </Reveal>
 
-        {/* GrowAI + ZIP / setup */}
-        <Reveal delay={0.05}>
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <div className="card-xl p-7 sm:p-8">
-              <p className="eyebrow text-brand-300">GrowAI chatbot</p>
-              <h2 className="display mt-3 text-2xl font-black tracking-[-0.025em] text-bone">Sawaal? GrowAI se poochho — WhatsApp icon ke upar.</h2>
-              <p className="mt-2.5 text-sm leading-7 text-ash">
-                Is website par har page ke bottom-right me, WhatsApp button ke thik upar <b className="text-bone">GrowAI</b> hai. Ye saari
-                services dikhata hai aur jawab sirf website ke listed prices, timelines aur FAQs se deta hai — koi price ya claim invent nahi karta.
-              </p>
-              <p className="mt-2.5 text-sm leading-7 text-ash">
-                Default me ye <b className="text-bone">official site-data mode</b> me chalta hai (koi backend/key nahi chahiye). Free open-source
-                live AI model ke liye server endpoint <span className="font-mono text-[13px] text-brand-300">/api/growai</span> repo me included hai —
-                API key sirf server par rahegi, browser me kabhi expose nahi hogi. Poora setup <span className="font-mono text-[13px] text-brand-300">GROWAI-SETUP.md</span> me hai.
-              </p>
-            </div>
-            <div className="card-brand relative overflow-hidden p-7 sm:p-8">
-              <p className="eyebrow text-white/80">Updated project</p>
-              <h2 className="display mt-3 text-2xl font-black tracking-[-0.025em] text-white">Download the updated project ZIP</h2>
-              <p className="mt-2.5 text-sm leading-7 text-white/85">
-                Isi updated codebase ka ZIP — Careers page, navbar link, 15% commission form aur GrowAI chatbot ke saath. Original website aur
-                design waise ke waise hain; <span className="font-mono text-[13px]">node_modules</span> aur build files ZIP me shamil nahi hain.
-              </p>
-              <a href="/downloads/growkaroo-updated.zip" download className="btn-pill mt-5 h-12 bg-white px-6 text-sm text-ink hover:bg-white/85">
-                <Icon name="arrow-up-right" className="h-4 w-4" /> Download growkaroo-updated.zip
-              </a>
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       <CtaBand title="Questions about the role?" sub={`WhatsApp ${PHONE_DISPLAY} par “Business Development Executive” likh kar bhej do — team details confirm karke batayegi. Ya GrowAI chatbot se services aur prices poochh sakte ho.`} />
