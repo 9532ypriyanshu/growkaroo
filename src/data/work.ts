@@ -185,7 +185,7 @@ export const WORK: Work[] = [
     client: "Anmol Enterprises",
     industry: "Institutional & Government Supplies",
     icon: "landmark",
-    image: "/work/anmol-enterprises.jpg",
+    image: "https://cbmimpex.com/assets/images/themes/government-supply.jpg",
     services: ["Website Design"],
     duration: "Website project",
     tech: ["Live website", "WhatsApp CTA"],

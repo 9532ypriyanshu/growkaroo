@@ -23,7 +23,20 @@ export default defineConfig(async ({ mode }) => {
 
   return {
     plugins,
-    build: { outDir: 'cf-dist', emptyOutDir: true },
+    build: {
+      outDir: 'cf-dist',
+      emptyOutDir: true,
+      minify: 'esbuild' as const,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            react: ['react', 'react-dom', 'react-router-dom'],
+            motion: ['framer-motion'],
+            three: ['three'],
+          },
+        },
+      },
+    },
     server: { host: true, allowedHosts: true as const },
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: processEnvDefines,

@@ -41,8 +41,8 @@ export default function ServiceDetail() {
   return (
     <>
       <Seo
-        title={`${s.name} in Lalganj, Raebareli, Lucknow, Kanpur & Prayagraj — ${BRAND.name}`}
-        description={`${s.name} by ${BRAND.name} — ${s.summary} Available in ${LOCATION_LINE}.`}
+        title={`${s.name} in Raebareli, Lucknow & UP — ${BRAND.name}`}
+        description={`${s.name} by ${BRAND.name}: ${s.summary} Serving ${LOCATION_LINE}.`}
         keywords={TARGET_LOCATIONS.map((loc) => `${s.name} ${loc}`).join(", ")}
         jsonLd={serviceJsonLd}
       />
