@@ -28,7 +28,7 @@ const lineVariants: Variants = {
 };
 
 const RevealLine = ({ children }: { children: ReactNode }) => (
-  <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+  <span className="block overflow-hidden pb-[0.24em] -mb-[0.24em]">
     <motion.span variants={lineVariants} className="block will-change-transform">
       {children}
     </motion.span>
@@ -203,6 +203,8 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-ink/80 via-ink/35 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-44 bg-gradient-to-t from-ink to-transparent" />
         <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8">
+          <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_.75fr] lg:gap-10">
+          <div>
           <motion.span
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -218,23 +220,26 @@ export default function Home() {
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}
-            className="hero-title relative mt-7 text-[clamp(2.45rem,8.6vw,8.2rem)]"
+            className="hero-title relative mt-7 text-[clamp(2.45rem,9.2vw,8.2rem)] lg:text-[clamp(3.2rem,6.4vw,7rem)]"
+            style={{ lineHeight: 1.02 }}
           >
             <RevealLine>
-              <HeroWord dim={dim(0)} fillDelay={1.55} innerRef={setWordRef(0)}>We</HeroWord>{" "}
-              <HeroWord dim={dim(1)} fillDelay={1.66} innerRef={setWordRef(1)}>build</HeroWord>{" "}
-              <HeroWord dim={dim(2)} fillDelay={1.77} innerRef={setWordRef(2)}>your</HeroWord>
+              <HeroWord dim={dim(0)} fillDelay={1.55} className="font-cond-heavy" innerRef={setWordRef(0)}>We</HeroWord>{" "}
+              <HeroWord dim={dim(1)} fillDelay={1.66} className="font-cond-heavy" innerRef={setWordRef(1)}>build</HeroWord>{" "}
+              <HeroWord dim={dim(2)} fillDelay={1.77} className="font-cond-heavy" innerRef={setWordRef(2)}>your</HeroWord>
             </RevealLine>
             <RevealLine>
-              <HeroWord dim={dim(3)} fillDelay={1.88} innerRef={setWordRef(3)}>online</HeroWord>{" "}
-              <HeroWord dim={dim(4)} fillDelay={1.99} innerRef={setWordRef(4)}>presence</HeroWord>
+              <HeroWord dim={dim(3)} fillDelay={1.88} className="font-cond-heavy" innerRef={setWordRef(3)}>online</HeroWord>{" "}
+              <HeroWord dim={dim(4)} fillDelay={1.99} className="font-cond-heavy" innerRef={setWordRef(4)}>presence</HeroWord>
             </RevealLine>
             <RevealLine>
-              <HeroWord dim={dim(5)} fillDelay={2.1} innerRef={setWordRef(5)}>and</HeroWord>{" "}
-              <HeroWord dim={dim(6)} fillDelay={2.21} innerRef={setWordRef(6)}>make</HeroWord>{" "}
-              <HeroWord dim={dim(7)} fillDelay={2.32} innerRef={setWordRef(7)}>it</HeroWord>{" "}
-              <HeroWord dim={dim(8)} revealDelay={2.85} innerRef={setWordRef(8)} className="serif-italic bg-gradient-to-r from-brand-300 via-[#6db6ff] to-mint bg-clip-text font-normal lowercase tracking-normal text-transparent">generate</HeroWord>{" "}
-              <HeroWord dim={dim(9)} revealDelay={3.0} innerRef={setWordRef(9)} className="serif-italic bg-gradient-to-r from-brand-300 via-[#6db6ff] to-mint bg-clip-text font-normal lowercase tracking-normal text-transparent">business.</HeroWord>
+              <HeroWord dim={dim(5)} fillDelay={2.1} className="font-cond-heavy" innerRef={setWordRef(5)}>and</HeroWord>{" "}
+              <HeroWord dim={dim(6)} fillDelay={2.21} className="font-cond-heavy" innerRef={setWordRef(6)}>make</HeroWord>{" "}
+              <HeroWord dim={dim(7)} fillDelay={2.32} className="font-cond-heavy" innerRef={setWordRef(7)}>it</HeroWord>{" "}
+              <span className="inline-block whitespace-nowrap text-[0.88em]">
+                <HeroWord dim={dim(8)} revealDelay={2.85} innerRef={setWordRef(8)} className="serif-italic bg-gradient-to-r from-brand-300 via-[#6db6ff] to-mint bg-clip-text font-normal lowercase tracking-normal text-transparent">generate</HeroWord>{" "}
+                <HeroWord dim={dim(9)} revealDelay={3.0} innerRef={setWordRef(9)} className="serif-italic bg-gradient-to-r from-brand-300 via-[#6db6ff] to-mint bg-clip-text font-normal lowercase tracking-normal text-transparent">business.</HeroWord>
+              </span>
             </RevealLine>
 
             {/* Editor-style horizontal guides that travel with the selection (video reference) */}
@@ -274,8 +279,7 @@ export default function Home() {
             )}
           </motion.h1>
 
-          <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
-            <div>
+          <div className="mt-10">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -334,6 +338,7 @@ export default function Home() {
                 <Icon name="map-pin" className="h-3.5 w-3.5 text-brand-300" /> {LOCATION.areas.join(" · ")}
               </motion.p>
             </div>
+          </div>
 
             <motion.div
               initial={{ opacity: 0, y: 44, rotate: 1.2, scale: 0.98, filter: "blur(8px)" }}

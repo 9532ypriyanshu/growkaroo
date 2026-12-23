@@ -22,21 +22,6 @@ export const Logo = ({ size = "md" }: { size?: "sm" | "md" | "lg" }) => {
 };
 
 export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    try {
-      return localStorage.getItem("growkaroo-theme") === "light" ? "light" : "dark";
-    } catch {
-      return "dark";
-    }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem("growkaroo-theme", theme);
-    } catch {}
-  }, [theme]);
-  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
-
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastYRef = useRef(0);
@@ -73,11 +58,15 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 will-change-transform ${
+      className={`fixed inset-x-0 top-0 z-50 px-3 transition-all duration-300 will-change-transform sm:px-5 ${
         hidden && !mobileOpen && !servicesOpen ? "-translate-y-full" : "translate-y-0"
-      } ${scrolled ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl" : "border-b border-transparent bg-ink/40 backdrop-blur-sm"}`}
+      }`}
     >
-      <nav className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
+      <nav
+        className={`mx-auto mt-3 flex h-16 max-w-[1400px] items-center justify-between gap-4 rounded-full border border-white/15 bg-ink/80 px-4 shadow-[0_10px_35px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-shadow duration-300 sm:mt-4 sm:px-6 ${
+          scrolled ? "shadow-[0_18px_50px_rgba(0,0,0,0.5)]" : ""
+        }`}
+      >
         <Link to="/" aria-label="Grow Karoo home" className="shrink-0">
           <Logo />
         </Link>
@@ -134,14 +123,6 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
 
         <div className="flex shrink-0 items-center gap-2">
           <button
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/12 text-ash transition hover:border-white/30 hover:text-bone"
-          >
-            <Icon name={theme === "dark" ? "sun" : "moon"} className="h-[18px] w-[18px]" />
-          </button>
-          <button
             onClick={onSearch}
             aria-label="Search the site"
             className="hidden h-10 items-center gap-2 rounded-full border border-white/12 px-3.5 text-xs font-semibold text-ash transition hover:border-white/30 hover:text-bone xl:flex"
@@ -174,7 +155,7 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="hidden border-b border-white/10 bg-coal/95 backdrop-blur-xl min-[1240px]:block"
+            className="mt-3 hidden overflow-hidden rounded-[2rem] border border-white/12 bg-coal/95 shadow-2xl backdrop-blur-xl min-[1240px]:block lg:mx-auto lg:max-w-[1400px]"
           >
             <div className="mx-auto grid max-w-[1400px] gap-6 px-8 py-8 lg:grid-cols-[1.75fr_1fr]">
               <div>
@@ -234,7 +215,7 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-ink px-5 pb-24 pt-6 min-[1240px]:hidden"
+            className="mx-3 mb-3 mt-3 h-[calc(100dvh-112px)] overflow-y-auto rounded-[2rem] border border-white/12 bg-ink px-5 pb-24 pt-6 shadow-2xl min-[1240px]:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV.map((item, i) => (
@@ -281,10 +262,6 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
               </a>
             </div>
 
-            <button onClick={toggleTheme} className="btn-pill mt-3 h-13 w-full border border-white/15 text-sm text-bone">
-              <Icon name={theme === "dark" ? "sun" : "moon"} className="h-4 w-4 text-brand-300" />
-              {theme === "dark" ? "Light mode" : "Dark mode"}
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

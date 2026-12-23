@@ -7,6 +7,7 @@ import { WORK } from "../data/work";
 import { PHONE_DISPLAY, inr, wa } from "../lib/format";
 import { BRAND } from "../data/site";
 import { useQuote } from "../components/QuoteContext";
+import { ServiceAnimation } from "../components/ServiceAnimation";
 import NotFound from "./NotFound";
 
 export default function ServiceDetail() {
@@ -52,7 +53,12 @@ export default function ServiceDetail() {
             </span>
             <h1 className="hero-title mx-auto mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.4rem)] text-white">{s.name}</h1>
             <p className="mx-auto mt-6 max-w-3xl text-xl font-bold leading-snug text-bone sm:text-2xl">{s.tagline}</p>
-            <p className="mx-auto mt-4 line-clamp-3 max-w-2xl text-sm leading-7 text-white/70">{s.summary}</p>
+
+            <div className="mx-auto mt-8 max-w-3xl text-left">
+              <ServiceAnimation slug={s.slug} />
+            </div>
+
+            <p className="mx-auto mt-8 line-clamp-3 max-w-2xl text-sm leading-7 text-white/70">{s.summary}</p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <button onClick={() => openQuote({ service: s.name })} className="btn-pill h-14 bg-brand px-8 text-sm text-white shadow-lg shadow-brand/30 hover:bg-brand-600">
