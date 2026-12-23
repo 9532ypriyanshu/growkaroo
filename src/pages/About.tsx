@@ -52,7 +52,7 @@ export default function About() {
 
           <Reveal delay={0.1} className="space-y-5">
             <div className="overflow-hidden rounded-[2.5rem] border border-white/10">
-              <img src="/public/team.jpeg" alt="Grow Karoo team at work" loading="lazy" className="h-72 w-full object-cover grayscale sm:h-96" />
+              <img src="team.jpeg" loading="lazy" className="h-72 w-full object-cover grayscale sm:h-96" />
             </div>
             <div className="card-brand p-8">
               <p className="eyebrow text-white/80">Our mission</p>
