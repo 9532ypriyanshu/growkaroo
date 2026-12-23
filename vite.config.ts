@@ -23,6 +23,7 @@ export default defineConfig(async ({ mode }) => {
 
   return {
     plugins,
+    build: { outDir: 'cf-dist', emptyOutDir: true },
     server: { host: true, allowedHosts: true as const },
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: processEnvDefines,
