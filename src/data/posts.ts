@@ -12,15 +12,16 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     slug: "website-cost-india-2025",
-    title: "How much does a business website cost in India in 2025?",
+    title: "How much does a business website cost in India in 2027?",
     category: "Website",
     read: "7 min read",
-    date: "Updated 2025",
+    date: "Updated Dec 2026 · for 2027",
     author: "Web Development Team",
     excerpt:
-      "Realistic price bands, what drives the cost, the hidden recurring expenses nobody mentions, and how to compare two quotations fairly.",
+      "2027 planning estimates (clearly labelled, not quotes): realistic price bands, what drives the cost, hidden recurring expenses, and how to compare two quotations fairly.",
     content: `
       <p>Ask ten agencies for a website quote and you will get ten different numbers — from ₹8,000 to ₹2,00,000 for what sounds like the same thing. The gap is not always greed. It usually comes down to scope, stack and how much custom work is involved.</p>
+      <p><strong>For 2027 planning:</strong> the ranges below are <strong>planning estimates</strong> based on current market pricing — they are not quotations, and actual 2027 prices may change. For Grow Karoo's own verified current packages, see the <a href="/pricing">pricing page</a> (Starter Website from ₹14,999 one-time). Domain and hosting are always billed at actuals, in your name.</p>
       <h2>What actually decides the cost</h2>
       <ul>
         <li><strong>Number of unique page designs.</strong> Ten pages built from one template cost far less than ten bespoke layouts.</li>
@@ -29,7 +30,7 @@ export const POSTS: Post[] = [
         <li><strong>Integrations.</strong> CRM, payment gateways, booking systems and multilingual content all add complexity.</li>
         <li><strong>Quality of engineering.</strong> Speed optimisation, accessibility, QA and security are where cheap quotes usually cut corners.</li>
       </ul>
-      <h2>Realistic price bands</h2>
+      <h2>Realistic price bands (planning estimates)</h2>
       <div class="table-wrap"><table>
         <thead><tr><th>Type</th><th>Typical range</th><th>Best for</th></tr></thead>
         <tbody>
@@ -67,12 +68,13 @@ export const POSTS: Post[] = [
     title: "Local SEO checklist: 12 things that help you show up on Google Maps",
     category: "SEO",
     read: "6 min read",
-    date: "Updated 2025",
+    date: "Updated Dec 2026 · for 2027",
     author: "SEO Team",
     excerpt:
       "A practical, India-focused checklist for the Google Business Profile and website signals that decide whether you appear in local searches.",
     content: `
       <p>When someone searches "dentist near me" or "home cleaning in [city]", Google shows a map with three businesses. Those three positions receive a large share of the calls. Getting there is not luck — it is a checklist.</p>
+      <p><strong>For 2027 planning:</strong> Google says local ranking is based mainly on relevance, distance and prominence, but the exact formula is not public and profile features change over time. Treat this checklist as current best practice — confirm feature availability in official Google Business Profile Help before relying on any single tip.</p>
       <h2>Google Business Profile (the biggest lever)</h2>
       <ol>
         <li><strong>Claim and verify your profile.</strong> An unverified profile will not rank properly.</li>
@@ -102,12 +104,13 @@ export const POSTS: Post[] = [
     title: "WhatsApp marketing rules: opt-in, templates and what gets numbers banned",
     category: "WhatsApp",
     read: "6 min read",
-    date: "Updated 2025",
+    date: "Updated Dec 2026 · for 2027",
     author: "Messaging Team",
     excerpt:
       "Everything a business owner must know before broadcasting to customers — consent, approved templates, the 24-hour rule and safe frequency.",
     content: `
       <p>WhatsApp is the highest-attention channel in India. It is also the easiest one to lose. Numbers get banned every day for bulk messaging to people who never asked to hear from the business.</p>
+      <p><strong>Checked for 2027 planning:</strong> as of late 2026, WhatsApp's business policy still centres on opt-in consent, approved message templates and the 24-hour customer service window. Meta's pricing categories and platform rules do change — confirm the current policy in your WhatsApp Business dashboard or with your provider before a 2027 campaign.</p>
       <h2>Rule 1: You need permission</h2>
       <p>Contacts must have opted in to receive messages from you. Practical ways to collect consent: a checkbox on your website form, a QR code at the counter, an admission or appointment form, or verbal consent recorded by staff. Keep a record of when and how consent was given.</p>
       <h2>Rule 2: Marketing messages need approved templates</h2>
@@ -134,7 +137,7 @@ export const POSTS: Post[] = [
     title: "Meta ads for lead generation: what actually lowers cost per lead",
     category: "Ads",
     read: "8 min read",
-    date: "Updated 2025",
+    date: "Updated Dec 2026 · for 2027",
     author: "Performance Marketing Team",
     excerpt:
       "Offer, creative, audience and response speed — the four levers that decide your cost per lead, explained without jargon.",
@@ -151,11 +154,11 @@ export const POSTS: Post[] = [
         <li><strong>Click-to-WhatsApp</strong> is ideal in India — conversations start instantly and you can qualify in chat.</li>
       </ul>
       <h2>4. Speed of response decides profit</h2>
-      <p>Leads contacted within five minutes convert far better than leads contacted after an hour. Set up an instant WhatsApp auto-reply, and give your team a response SLA. This single change often improves results more than any ad tweak.</p>
+      <p>Leads answered within minutes usually convert much better than leads answered after an hour — treat fast response as a planning guideline, not a guarantee. Set up an instant WhatsApp auto-reply, and give your team a response SLA. This single change often improves results more than any ad tweak.</p>
       <h2>5. Separate prospecting from retargeting</h2>
       <p>Never mix cold audiences with warm ones in the same ad set. Retarget website visitors, video viewers and page engagers with proof — reviews, case studies, before-and-after — and exclude people who already enquired.</p>
       <h2>6. Budget and patience</h2>
-      <p>Give each test at least ₹3,000–₹5,000 and 4–7 days before judging. Avoid making daily changes — that resets learning. Scale winners by 20–30% at a time.</p>
+      <p>As a planning estimate (actual costs vary by industry, city and season), give each test at least ₹3,000–₹5,000 and 4–7 days before judging. Avoid making daily changes — that resets learning. Scale winners by 20–30% at a time.</p>
       <h2>Metrics that matter</h2>
       <p>Cost per lead, cost per qualified lead, lead-to-sale rate and cost per customer. Reach and impressions are diagnostics, not goals. If you want this managed end to end, see our <a href="/services/lead-generation">lead generation service</a>.</p>`,
   },
@@ -164,7 +167,7 @@ export const POSTS: Post[] = [
     title: "Why your website is slow on mobile data — and how to fix it",
     category: "Website",
     read: "6 min read",
-    date: "Updated 2025",
+    date: "Updated Dec 2026 · for 2027",
     author: "Web Development Team",
     excerpt:
       "Most Indian visitors browse on 4G with mid-range phones. Here are the seven usual culprits and what to do about each.",
@@ -181,7 +184,7 @@ export const POSTS: Post[] = [
         <li><strong>Third-party widgets.</strong> Chat bubbles, heatmaps, social embeds and multiple tracking pixels stack up quickly.</li>
       </ol>
       <h2>How to measure properly</h2>
-      <p>Test with Google PageSpeed Insights (it simulates a mid-range Android on 4G), then verify on a real phone with mobile data. Look at Largest Contentful Paint — aim for under 2.5 seconds — and Cumulative Layout Shift, which should stay under 0.1.</p>
+      <p>Test with Google PageSpeed Insights (it simulates a mid-range Android on 4G), then verify on a real phone with mobile data. Look at Largest Contentful Paint — aim for under 2.5 seconds — and Cumulative Layout Shift, which should stay under 0.1. These are Google's current Core Web Vitals thresholds; confirm the latest thresholds on web.dev when planning for 2027, as standards can be updated.</p>
       <h2>What to do first</h2>
       <p>Compress images, remove unused plugins, enable caching and a CDN, and delete third-party scripts you do not need. These four steps fix most sites. If you want us to handle it, our speed optimisation add-on covers the full checklist.</p>`,
   },
@@ -190,7 +193,7 @@ export const POSTS: Post[] = [
     title: "Landing page vs full website: which one do you need first?",
     category: "Strategy",
     read: "5 min read",
-    date: "Updated 2025",
+    date: "Updated Dec 2026 · for 2027",
     author: "Strategy Team",
     excerpt:
       "When a single landing page is enough, when you need a full site, and why the hybrid approach is usually the smartest starting point.",
@@ -214,7 +217,7 @@ export const POSTS: Post[] = [
       <h2>The hybrid approach</h2>
       <p>Build a small but complete website (home, about, services, contact) and add dedicated landing pages for each campaign. Your ads point to the landing page; your organic traffic lands on the website. Both feed the same WhatsApp and form flows.</p>
       <h2>Cost comparison</h2>
-      <p>A landing page typically costs ₹5,000–₹15,000. A small business website costs ₹15,000–₹30,000. If you know you will need SEO within a year, starting with the website saves rebuilding later.</p>
+      <p>As planning estimates (not quotations), a landing page is often budgeted at ₹5,000–₹15,000 and a small business website at ₹15,000–₹30,000 — confirm current pricing before committing. If you know you will need SEO within a year, starting with the website saves rebuilding later.</p>
       <p>Still unsure? Take the 60-second <a href="/services">service finder</a> or message us — we will tell you honestly if a landing page is enough.</p>`,
   },
 ];

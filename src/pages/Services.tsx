@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
-import { PageHero, SectionHead, ServiceCard, CtaBand } from "../components/Bits";
+import { SectionHead, ServiceCard, CtaBand } from "../components/Bits";
 import { ServiceFinder } from "../components/ServiceFinder";
 import { SERVICES, SERVICE_CATEGORIES } from "../data/services";
 import { inr, wa } from "../lib/format";
@@ -13,17 +13,21 @@ export default function Services() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title={
-          <>
-            Every service, <span className="serif-italic font-normal text-brand-300">explained in detail</span>
-          </>
-        }
-        sub="Ten connected services under one roof. Open any service for the full breakdown — deliverables, process, tools, KPIs, packages and FAQs."
-        chips={["Written scope before work starts", "No ranking guarantees", "No mark-up on ad spend", "Pan-India delivery"]}
-        actions={
-          <>
+      <section className="relative overflow-hidden border-b border-white/10 pb-16 pt-32 sm:pb-20 sm:pt-40">
+        <div className="grain absolute inset-0 opacity-60" />
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[640px] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]" />
+        <div className="relative mx-auto max-w-[1400px] px-4 text-center sm:px-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2">
+            <span className="live-dot h-2 w-2 rounded-full bg-mint" />
+            <span className="eyebrow text-bone">Services</span>
+          </span>
+          <h1 className="hero-title mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,6.5vw,5.4rem)]">
+            Grow Your Business With <span className="serif-italic font-normal text-brand-300">Expert-Led</span> Digital Services
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-ash sm:text-lg">
+            Ten connected services under one roof. Open any service for the full breakdown — deliverables, process, tools, KPIs, packages and FAQs.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href="#finder" className="btn-pill h-14 bg-brand px-7 text-sm text-white hover:bg-brand-600">
               Take the service finder <Icon name="arrow-right" className="h-4 w-4" />
             </a>
@@ -35,12 +39,12 @@ export default function Services() {
             >
               <Icon name="message-circle" className="h-4 w-4 text-whatsapp" /> Ask on WhatsApp
             </a>
-          </>
-        }
-      />
+          </div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-2">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-2 sm:justify-center">
           {SERVICE_CATEGORIES.map((c) => (
             <button
               key={c}

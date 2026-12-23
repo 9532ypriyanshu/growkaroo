@@ -180,6 +180,40 @@ export const WORK: Work[] = [
     quoteBy: "Centre Head, Gurukul Computer Institute",
     next: "Next phase: alumni stories, placement-focused content and a referral scheme for existing students.",
   },
+  {
+    slug: "anmol-enterprises",
+    client: "Anmol Enterprises",
+    industry: "Institutional & Government Supplies",
+    icon: "landmark",
+    image: "/work/anmol-enterprises.jpg",
+    services: ["Website Design"],
+    duration: "Website project",
+    tech: ["Live website", "WhatsApp CTA"],
+    summary:
+      "A live website for Anmol Enterprises presenting institutional and government supply solutions — with catalog, billing & portals, gallery, about and contact sections, and direct WhatsApp enquiry.",
+    challenge:
+      "A supplier serving schools, institutions and government departments needs to present its catalog, billing readiness, portal compatibility and service area clearly, so buyers can quickly understand what is supplied and how to enquire.",
+    approach: [
+      { t: "Clear supply positioning", d: "The homepage headline presents institutional & government supplies and complete supply solutions for schools, institutions and government departments, as shown on the live site." },
+      { t: "Catalog & enquiry paths", d: "Header and hero include Catalog, WhatsApp, Gallery, About Us and Contact, along with 'Browse Catalog' and 'Chat on WhatsApp' calls-to-action visible on the homepage." },
+      { t: "Billing & portal information", d: "Billing & Portals is a dedicated section, and the homepage highlights PFMS, SPARSH, GeM orders, online payment modes and GST invoice information." },
+      { t: "Local service area", d: "The homepage states serving Lalganj, Raebareli and surrounding districts, with Raebareli & nearby dispatch and direct WhatsApp support highlighted." },
+    ],
+    deliverables: [
+      "Live website homepage — anmolenterprises.store",
+      "Catalog, Billing & Portals, Gallery, About Us and Contact sections",
+      "Browse Catalog and Chat on WhatsApp calls-to-action",
+      "GST billing and portal-readiness highlights on the homepage",
+    ],
+    results: [
+      { v: "Live site", l: "Homepage with catalog, billing & portals, gallery and contact sections", note: "As seen on the client website" },
+      { v: "GST-ready", l: "GST billing and GeM · PFMS · SPARSH readiness highlighted on the homepage", note: "As stated on the client website" },
+    ],
+    quote:
+      "Complete supply solutions for schools, institutions and government departments — from CCTV & security systems to printing, stationery, TLM materials, sports kits and educational equipment, with GST-compliant billing.",
+    quoteBy: "Project overview — from the client website (anmolenterprises.store)",
+    next: "No outcome figures are published for this project. For current details, visit anmolenterprises.store or enquire directly with the business.",
+  },
 ];
 
 export const getWork = (slug?: string) => WORK.find((w) => w.slug === slug);

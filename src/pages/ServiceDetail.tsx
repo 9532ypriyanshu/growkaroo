@@ -4,7 +4,8 @@ import { Reveal } from "../components/Reveal";
 import { Accordion, CtaBand, PackageCard, SectionHead, WorkCard } from "../components/Bits";
 import { getService, SERVICES } from "../data/services";
 import { WORK } from "../data/work";
-import { inr, wa } from "../lib/format";
+import { PHONE_DISPLAY, inr, wa } from "../lib/format";
+import { BRAND } from "../data/site";
 import { useQuote } from "../components/QuoteContext";
 import NotFound from "./NotFound";
 
@@ -20,11 +21,23 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-16 sm:pt-40 sm:pb-24">
-        <div className="grain absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -top-40 right-10 h-[420px] w-[420px] rounded-full bg-brand/20 blur-[130px]" />
-        <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8">
-          <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-dust">
+      {/* Top strip — Grow Karoo brand gradient (reference: orange strip, re-themed) */}
+      <div className="mt-[76px] flex items-center justify-center gap-2 bg-gradient-to-r from-[#0961d8] via-[#237ff5] to-[#29c7a6] px-4 py-2.5 text-center text-[11px] font-bold text-white sm:text-xs">
+        <Icon name="zap" className="h-3.5 w-3.5 shrink-0" />
+        Free consultation — written scope, timeline &amp; honest pricing before any work starts
+      </div>
+
+      {/* Hero — reference-style centered hero on Grow Karoo blue, fading to black */}
+      <section
+        className="relative overflow-hidden border-b border-white/10"
+        style={{
+          background:
+            "radial-gradient(ellipse 85% 620px at 50% -80px, rgba(35,127,245,0.5), rgba(35,127,245,0) 65%), linear-gradient(180deg,#07265c 0%,#050505 82%)",
+        }}
+      >
+        <div className="grain absolute inset-0 opacity-50" />
+        <div className="relative mx-auto max-w-[1400px] px-4 pt-12 sm:px-8 sm:pt-16">
+          <nav className="mb-8 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
             <Link to="/" className="hover:text-bone">Home</Link>
             <span>/</span>
             <Link to="/services" className="hover:text-bone">Services</Link>
@@ -32,54 +45,78 @@ export default function ServiceDetail() {
             <span className="text-bone">{s.shortName}</span>
           </nav>
 
-          <div className="grid gap-10 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2">
-                <Icon name={s.icon} className="h-3.5 w-3.5 text-brand-300" />
-                <span className="eyebrow text-bone">{s.num} — {s.category}</span>
+          <div className="text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white shadow-lg shadow-brand/30">
+              <Icon name={s.icon} className="h-3.5 w-3.5" />
+              {s.num} — {s.category}
+            </span>
+            <h1 className="hero-title mx-auto mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.4rem)] text-white">{s.name}</h1>
+            <p className="mx-auto mt-6 max-w-3xl text-xl font-bold leading-snug text-bone sm:text-2xl">{s.tagline}</p>
+            <p className="mx-auto mt-4 line-clamp-3 max-w-2xl text-sm leading-7 text-white/70">{s.summary}</p>
+
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <button onClick={() => openQuote({ service: s.name })} className="btn-pill h-14 bg-brand px-8 text-sm text-white shadow-lg shadow-brand/30 hover:bg-brand-600">
+                Get a quote for this service <Icon name="arrow-right" className="h-4 w-4" />
+              </button>
+              <span className="hidden text-xs font-semibold text-white/50 sm:inline">or</span>
+              <a
+                href={wa(`Hi Grow Karoo, I want to discuss ${s.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill h-14 border border-white/25 px-8 text-sm text-bone hover:bg-white/10"
+              >
+                <Icon name="message-circle" className="h-4 w-4 text-whatsapp" /> Chat on WhatsApp
+              </a>
+            </div>
+            <p className="mt-4 text-xs text-white/50">
+              Or message on WhatsApp — {PHONE_DISPLAY} · typical reply {BRAND.responseTime}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-white/70">
+              <span className="flex items-center gap-1.5">
+                <Icon name="badge-check" className="h-4 w-4 text-mint" />
+                <strong className="text-bone">
+                  {inr(s.startingAt)}
+                  {s.priceUnit.startsWith("/") ? s.priceUnit : ` ${s.priceUnit}`}
+                </strong>
+                starting price
               </span>
-              <h1 className="hero-title mt-6 text-[clamp(2.3rem,6.6vw,5.6rem)]">{s.name}</h1>
-              <p className="serif-italic mt-5 text-2xl text-brand-300 sm:text-3xl">{s.tagline}</p>
-              <p className="mt-6 max-w-3xl text-base leading-8 text-ash">{s.summary}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <button onClick={() => openQuote({ service: s.name })} className="btn-pill h-14 bg-brand px-7 text-sm text-white hover:bg-brand-600">
-                  Get a quote for this service <Icon name="arrow-up-right" className="h-4 w-4" />
-                </button>
-                <a
-                  href={wa(`Hi Grow Karoo, I want to discuss ${s.name}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-pill h-14 bg-whatsapp px-7 text-sm text-white"
-                >
-                  <Icon name="message-circle" className="h-4 w-4" /> WhatsApp
-                </a>
+              <span className="text-white/30">•</span>
+              <span>
+                <strong className="text-bone">{s.timeline}</strong> typical timeline
+              </span>
+              <span className="text-white/30">•</span>
+              <span>
+                <strong className="text-bone">{s.packages.length} packages</strong> in {s.category.toLowerCase()}
+              </span>
+            </div>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-2">
+              {s.idealFor.map((i) => (
+                <span key={i} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
+                  {i}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {s.image && (
+            <div className="relative mx-auto mt-10 max-w-5xl">
+              <div className="relative overflow-hidden rounded-t-[2rem] border border-b-0 border-white/15 bg-gradient-to-br from-brand/30 via-coal to-graphite">
+                <span className="absolute inset-0 grid place-items-center text-brand-300/40">
+                  <Icon name={s.icon} className="h-20 w-20" />
+                </span>
+                <img
+                  src={s.image}
+                  alt={s.name}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  className="relative h-60 w-full object-cover sm:h-[380px]"
+                />
               </div>
             </div>
-
-            <div className="card-xl p-7 sm:p-8">
-              <p className="eyebrow text-dust">Starting at</p>
-              <p className="display mt-2 text-4xl font-black tracking-[-0.045em] text-bone sm:text-5xl">
-                {inr(s.startingAt)}
-                <span className="ml-1 text-sm font-semibold text-dust">{s.priceUnit}</span>
-              </p>
-              <p className="mt-2 text-xs font-semibold text-ash">Typical timeline: {s.timeline}</p>
-              <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
-                {s.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5 text-xs font-semibold text-bone">
-                    <Icon name="check" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint" /> {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-2">
-            {s.idealFor.map((i) => (
-              <span key={i} className="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-ash">
-                {i}
-              </span>
-            ))}
-          </div>
+          )}
         </div>
       </section>
 
@@ -88,11 +125,6 @@ export default function ServiceDetail() {
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
           <Reveal>
             <SectionHead eyebrow="Why it matters" title={<>What this service actually <span className="serif-italic font-normal text-brand-300">does for you</span></>} />
-            {s.image && (
-              <div className="mt-8 overflow-hidden rounded-[2rem] border border-white/10">
-                <img src={s.image} alt={s.name} loading="lazy" className="h-64 w-full object-cover grayscale sm:h-80" />
-              </div>
-            )}
           </Reveal>
           <Reveal delay={0.1} className="space-y-5">
             {s.intro.map((p, i) => (

@@ -125,7 +125,7 @@ export const GrowAI = () => {
           <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white sm:h-11 sm:w-11" style={{ background: "linear-gradient(140deg,#2f8bff,#0961d8)" }}>
             <Icon name="sparkles" className="h-5 w-5" />
           </span>
-          <span className="text-left">
+          <span className="hidden text-left min-[420px]:block">
             <span className="flex items-center gap-1.5 text-sm font-bold text-bone">
               GrowAI
               <span className="live-dot h-1.5 w-1.5 rounded-full bg-mint" />

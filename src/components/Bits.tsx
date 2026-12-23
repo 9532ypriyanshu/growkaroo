@@ -173,35 +173,72 @@ export const CtaBand = ({
 
 /* ----------------------------- Cards ----------------------------- */
 
-export const ServiceCard = ({ service: s, index = 0 }: { service: Service; index?: number }) => (
+export const ServiceCard = ({ service: s }: { service: Service; index?: number }) => (
   <Link
     to={`/services/${s.slug}`}
-    className="group card-xl relative flex min-h-[360px] flex-col justify-between overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1.5 hover:bg-bone hover:text-ink sm:p-9"
+    className="group flex h-full flex-col rounded-[1.75rem] border border-white/10 bg-coal p-5 transition-all duration-500 hover:-translate-y-1.5 hover:border-brand/60 hover:shadow-[0_24px_60px_rgba(35,127,245,0.18)]"
   >
-    <div className="flex items-start justify-between gap-4">
-      <span className="grid h-14 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-bone transition group-hover:border-ink group-hover:bg-ink group-hover:text-bone">
-        <Icon name={s.icon} className="h-6 w-6" />
+    {/* Browser-style dots, like the reference course cards */}
+    <div className="mb-4 flex items-center justify-between px-1">
+      <span className="flex gap-1.5" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
       </span>
-      <span className="font-mono text-xs text-dust transition group-hover:text-ink/60">{s.num}</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dust">
+        {s.num} · {s.category}
+      </span>
     </div>
 
-    <div className="mt-10">
-      <p className="eyebrow text-brand-300 transition group-hover:text-brand-600">{s.category}</p>
-      <h3 className="display mt-3 text-2xl font-black leading-[1.02] tracking-[-0.035em] sm:text-[1.9rem]">{s.name}</h3>
-      <p className="mt-3 text-sm leading-6 text-ash transition group-hover:text-ink/70">{s.tagline}</p>
+    {s.image ? (
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand/30 via-coal to-graphite">
+        <span className="absolute inset-0 grid place-items-center text-brand-300/40">
+          <Icon name={s.icon} className="h-12 w-12" />
+        </span>
+        <img
+          src={s.image}
+          alt={s.name}
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+          className="relative h-44 w-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+        />
+      </div>
+    ) : (
+      <div className="grid h-44 place-items-center rounded-2xl bg-gradient-to-br from-brand/40 to-coal text-brand-300">
+        <Icon name={s.icon} className="h-10 w-10" />
+      </div>
+    )}
+
+    <div className="mt-4 flex flex-wrap gap-1.5">
+      {s.highlights.slice(0, 3).map((h) => (
+        <span key={h} className="rounded-full border border-white/12 px-2.5 py-1 text-[10px] font-semibold text-ash">
+          {h}
+        </span>
+      ))}
     </div>
 
-    <div className="mt-8 flex items-end justify-between gap-4 border-t border-white/10 pt-5 transition group-hover:border-ink/15">
-      <span className="text-xs font-semibold text-dust transition group-hover:text-ink/60">
-        From <strong className="display text-lg font-black text-bone transition group-hover:text-ink">{inr(s.startingAt)}</strong> {s.priceUnit}
-      </span>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 transition duration-300 group-hover:rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-bone">
-        <Icon name="arrow-up-right" className="h-4 w-4" />
+    <h3 className="display mt-4 text-[1.45rem] font-black leading-[1.08] tracking-[-0.03em] text-bone">{s.name}</h3>
+    <p className="mt-2 line-clamp-2 text-sm leading-6 text-ash">{s.tagline}</p>
+
+    <div className="mt-auto pt-6">
+      <div className="flex items-end justify-between gap-3">
+        <p className="text-sm text-ash">
+          Price{" "}
+          <strong className="display text-xl font-black text-bone">
+            {inr(s.startingAt)}
+            <span className="ml-1 text-xs font-semibold text-dust">{s.priceUnit}</span>
+          </strong>
+        </p>
+        <span className="shrink-0 rounded-md bg-bone px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-wide text-ink">
+          {s.priceUnit === "/month" ? "Monthly" : "One-time"}
+        </span>
+      </div>
+      <span className="btn-pill mt-5 h-11 w-fit border border-white/20 px-5 text-sm text-bone transition group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+        Check Service <Icon name="arrow-right" className="h-4 w-4 transition group-hover:translate-x-0.5" />
       </span>
     </div>
-    <span className="pointer-events-none absolute -top-6 right-5 display text-[7rem] font-black leading-none tracking-tighter text-white/[0.035] transition group-hover:text-ink/[0.06]">
-      {String(index + 1).padStart(2, "0")}
-    </span>
   </Link>
 );
 

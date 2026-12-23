@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { Loader } from "./components/Loader";
 import { QuoteProvider } from "./components/QuoteContext";
 import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
@@ -19,8 +22,23 @@ import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    const t = window.setTimeout(() => {
+      setLoading(false);
+      document.body.style.overflow = "";
+    }, 1500);
+    return () => {
+      window.clearTimeout(t);
+      document.body.style.overflow = "";
+    };
+  }, []);
+
   return (
     <BrowserRouter>
+      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
       <QuoteProvider>
         <Layout>
           <Routes>

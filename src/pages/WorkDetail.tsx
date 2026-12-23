@@ -10,7 +10,7 @@ export default function WorkDetail() {
   const w = getWork(slug);
   if (!w) return <NotFound />;
 
-  const others = WORK.filter((x) => x.slug !== w.slug);
+  const others = WORK.filter((x) => x.slug !== w.slug).slice(0, 3);
 
   return (
     <>

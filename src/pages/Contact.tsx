@@ -118,6 +118,26 @@ export default function Contact() {
               </div>
             </a>
 
+            <a
+              href={BRAND.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Grow Karoo on Instagram — @growkaroo.in"
+              className="card-xl group flex items-center gap-4 p-6 transition hover:border-[#e1306c]"
+            >
+              <span
+                className="grid h-13 w-13 shrink-0 place-items-center rounded-full text-white shadow-lg"
+                style={{ background: "linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)", boxShadow: "0 10px 26px rgba(238,42,123,0.35)" }}
+              >
+                <Icon name="instagram" className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dust">Instagram</p>
+                <p className="display mt-1 truncate text-lg font-black tracking-[-0.03em] text-bone">@growkaroo.in</p>
+              </div>
+              <Icon name="arrow-up-right" className="ml-auto h-5 w-5 shrink-0 text-dust transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ee2a7b]" />
+            </a>
+
             <div className="card-xl p-7">
               <h3 className="display text-lg font-black tracking-[-0.03em] text-bone">Working hours</h3>
               <div className="mt-4 space-y-2.5 text-sm font-semibold">
