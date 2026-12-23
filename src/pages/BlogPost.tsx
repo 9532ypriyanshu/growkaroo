@@ -3,6 +3,8 @@ import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { CtaBand } from "../components/Bits";
 import { POSTS, getPost } from "../data/posts";
+import { BRAND } from "../data/site";
+import { Seo } from "../components/Seo";
 import NotFound from "./NotFound";
 
 export default function BlogPost() {
@@ -11,9 +13,29 @@ export default function BlogPost() {
   if (!p) return <NotFound />;
 
   const others = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.title,
+    description: p.excerpt,
+    author: { "@type": "Organization", name: BRAND.name },
+    publisher: {
+      "@type": "Organization",
+      name: BRAND.name,
+      logo: { "@type": "ImageObject", url: `${BRAND.site}/grow.png` },
+    },
+    mainEntityOfPage: `${BRAND.site}/blog/${p.slug}`,
+  };
 
   return (
     <>
+      <Seo
+        title={`${p.title} | ${BRAND.name} Blog`}
+        description={p.excerpt}
+        keywords={`${p.category}, ${p.title}, Grow Karoo blog, digital marketing UP, Lucknow, Raebareli, Kanpur, Prayagraj`}
+        type="article"
+        jsonLd={articleJsonLd}
+      />
       <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-14 sm:pt-40 sm:pb-20">
         <div className="grain absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-8">

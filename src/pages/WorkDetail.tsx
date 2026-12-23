@@ -3,6 +3,8 @@ import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { CtaBand, SectionHead, WorkCard } from "../components/Bits";
 import { WORK, getWork } from "../data/work";
+import { BRAND } from "../data/site";
+import { Seo } from "../components/Seo";
 import NotFound from "./NotFound";
 
 export default function WorkDetail() {
@@ -11,9 +13,25 @@ export default function WorkDetail() {
   if (!w) return <NotFound />;
 
   const others = WORK.filter((x) => x.slug !== w.slug).slice(0, 3);
+  const workJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: `${w.client} — Case Study`,
+    description: w.summary,
+    image: w.image,
+    url: `${BRAND.site}/work/${w.slug}`,
+    creator: { "@type": "Organization", name: BRAND.name, url: BRAND.site },
+  };
 
   return (
     <>
+      <Seo
+        title={`${w.client} Case Study (${w.industry}) — ${BRAND.name}`}
+        description={w.summary}
+        keywords={`${w.client}, ${w.industry}, ${w.services.join(", ")}, Grow Karoo`}
+        image={w.image}
+        jsonLd={workJsonLd}
+      />
       <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-14 sm:pt-40 sm:pb-20">
         <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8">
           <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-dust">

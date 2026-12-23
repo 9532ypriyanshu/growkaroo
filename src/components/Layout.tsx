@@ -5,6 +5,7 @@ import { Footer } from "./Footer";
 import { Floating } from "./Floating";
 import { GrowAI } from "./GrowAI";
 import { SearchPalette } from "./SearchPalette";
+import { Seo } from "./Seo";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -30,6 +31,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <div className="min-h-screen bg-ink text-bone">
+      <Seo />
       <ScrollToTop />
       <Navbar onSearch={() => setSearchOpen(true)} />
       <main className="pb-16 lg:pb-0">{children}</main>

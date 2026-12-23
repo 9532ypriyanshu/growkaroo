@@ -8,6 +8,7 @@ import { PHONE_DISPLAY, inr, wa } from "../lib/format";
 import { BRAND } from "../data/site";
 import { useQuote } from "../components/QuoteContext";
 import { ServiceAnimation } from "../components/ServiceAnimation";
+import { LOCATION_LINE, Seo, TARGET_LOCATIONS } from "../components/Seo";
 import NotFound from "./NotFound";
 
 export default function ServiceDetail() {
@@ -19,9 +20,32 @@ export default function ServiceDetail() {
 
   const related = WORK.filter((w) => s.work.includes(w.slug));
   const others = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 4);
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    description: s.summary,
+    url: `${BRAND.site}/services/${s.slug}`,
+    provider: {
+      "@type": "ProfessionalService",
+      name: BRAND.name,
+      url: BRAND.site,
+      telephone: "+91-95326-82449",
+    },
+    areaServed: TARGET_LOCATIONS.map((city) => ({
+      "@type": "City",
+      name: `${city}, Uttar Pradesh, India`,
+    })),
+  };
 
   return (
     <>
+      <Seo
+        title={`${s.name} in Lalganj, Raebareli, Lucknow, Kanpur & Prayagraj — ${BRAND.name}`}
+        description={`${s.name} by ${BRAND.name} — ${s.summary} Available in ${LOCATION_LINE}.`}
+        keywords={TARGET_LOCATIONS.map((loc) => `${s.name} ${loc}`).join(", ")}
+        jsonLd={serviceJsonLd}
+      />
       {/* Top strip — Grow Karoo brand gradient (reference: orange strip, re-themed) */}
       <div className="mt-[76px] flex items-center justify-center gap-2 bg-gradient-to-r from-[#0961d8] via-[#237ff5] to-[#29c7a6] px-4 py-2.5 text-center text-[11px] font-bold text-white sm:text-xs">
         <Icon name="zap" className="h-3.5 w-3.5 shrink-0" />
