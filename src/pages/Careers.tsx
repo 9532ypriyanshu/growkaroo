@@ -95,10 +95,8 @@ export default function Careers() {
                 </span>
               </div>
 
-              <h2 className="display mt-6 text-4xl font-black leading-[0.95] tracking-[-0.035em] text-bone sm:text-5xl">
-                Business Development
-                <br />
-                Executive
+              <h2 className="section-title mt-6">
+                Business Development <span className="heading-accent">Executive</span>
               </h2>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-dust">Freelance Growth Partner · 15% commission per completed project</p>
 

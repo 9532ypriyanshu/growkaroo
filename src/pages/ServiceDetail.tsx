@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
-import { Accordion, CtaBand, PackageCard, SectionHead, WorkCard } from "../components/Bits";
+import { Accordion, ContentImage, CtaBand, HeadingText, PackageCard, SectionHead, WorkCard } from "../components/Bits";
 import { getService, SERVICES } from "../data/services";
 import { WORK } from "../data/work";
 import { PHONE_DISPLAY, inr, wa } from "../lib/format";
@@ -75,14 +75,14 @@ export default function ServiceDetail() {
               <Icon name={s.icon} className="h-3.5 w-3.5" />
               {s.num} — {s.category}
             </span>
-            <h1 className="hero-title mx-auto mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.4rem)] text-white">{s.name}</h1>
-            <p className="mx-auto mt-6 max-w-3xl text-xl font-bold leading-snug text-bone sm:text-2xl">{s.tagline}</p>
+            <h1 className="hero-title mx-auto mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.4rem)] text-white"><HeadingText>{s.name}</HeadingText></h1>
+            <p className="mx-auto mt-6 max-w-3xl text-base sm:text-lg">{s.tagline}</p>
 
             <div className="mx-auto mt-8 max-w-3xl text-left">
               <ServiceAnimation slug={s.slug} />
             </div>
 
-            <p className="mx-auto mt-8 line-clamp-3 max-w-2xl text-sm leading-7 text-white/70">{s.summary}</p>
+            <p className="mx-auto mt-8 line-clamp-3 max-w-2xl text-sm leading-7 text-ash">{s.summary}</p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <button onClick={() => openQuote({ service: s.name })} className="btn-pill h-14 bg-brand px-8 text-sm text-white shadow-lg shadow-brand/30 hover:bg-brand-600">
@@ -136,12 +136,10 @@ export default function ServiceDetail() {
                 <span className="absolute inset-0 grid place-items-center text-brand-300/40">
                   <Icon name={s.icon} className="h-20 w-20" />
                 </span>
-                <img
+                <ContentImage
+                  slug={s.slug}
                   src={s.image}
                   alt={s.name}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
                   className="relative h-60 w-full object-cover sm:h-[380px]"
                 />
               </div>

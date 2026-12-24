@@ -120,7 +120,7 @@ export const GrowAI = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open GrowAI chat"
-          className="group fixed bottom-20 right-4 z-40 flex items-center gap-2.5 rounded-full border border-brand-300/40 bg-ink/90 py-2 pl-2 pr-4 shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand sm:bottom-[104px] sm:right-6 sm:py-2.5 sm:pl-2.5 sm:pr-5"
+          className="growai-launcher group fixed bottom-20 right-4 z-40 flex items-center gap-2.5 rounded-full border border-brand-300/40 bg-ink/90 py-2 pl-2 pr-4 shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand sm:bottom-[104px] sm:right-6 sm:py-2.5 sm:pl-2.5 sm:pr-5"
         >
           <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white sm:h-11 sm:w-11" style={{ background: "linear-gradient(140deg,#2f8bff,#0961d8)" }}>
             <Icon name="sparkles" className="h-5 w-5" />
@@ -142,7 +142,7 @@ export const GrowAI = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
-            className="fixed bottom-[76px] right-3 z-50 flex h-[min(640px,calc(100dvh-96px))] w-[min(402px,calc(100vw-24px))] flex-col overflow-hidden rounded-[1.6rem] border border-white/15 bg-coal shadow-[0_32px_80px_rgba(0,0,0,0.65)] sm:bottom-[104px] sm:right-6"
+            className="fixed bottom-[76px] right-3 z-50 flex h-[min(640px,calc(100dvh-96px))] w-[min(402px,calc(100vw-24px))] flex-col overflow-hidden rounded-[1.6rem] border border-white/15 bg-coal shadow-[0_32px_80px_rgba(0,0,0,0.65)] sm:bottom-[104px] sm:right-6 sm:h-[min(640px,calc(100dvh-124px))]"
             role="dialog"
             aria-label="GrowAI chat"
           >

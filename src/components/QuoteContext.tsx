@@ -82,6 +82,9 @@ export const QuoteProvider = ({ children }: { children: ReactNode }) => {
               exit={{ y: 20, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Free consultation"
               className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border border-white/12 bg-coal p-6 sm:p-9"
             >
               <button
@@ -107,6 +110,9 @@ export const QuoteProvider = ({ children }: { children: ReactNode }) => {
                 <input className="field" placeholder="City (e.g. Lucknow)" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
                 <select className="field" value={form.service} onChange={(e) => setForm({ ...form, service: e.target.value })}>
                   <option value="">Service required</option>
+                  {preset.service && !SERVICES.some((s) => s.name === preset.service) && (
+                    <option>{preset.service}</option>
+                  )}
                   {SERVICES.map((s) => (
                     <option key={s.slug}>{s.name}</option>
                   ))}

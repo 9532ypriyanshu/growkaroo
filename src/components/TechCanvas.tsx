@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { createBackdrop } from "../lib/backdrop";
 
 /**
  * Three.js animated 3D background for the Tools & Technology section.
@@ -15,17 +16,14 @@ export const TechCanvas = () => {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
+    const renderer = createBackdrop(mount, "tech");
+    if (!renderer) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x050505, 0.03);
     const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 120);
     camera.position.set(0, 1.2, 14);
-
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-    renderer.domElement.className = "block h-full w-full";
-    mount.appendChild(renderer.domElement);
 
     const brandBlue = new THREE.Color("#237ff5");
     const lightBlue = new THREE.Color("#87c5ff");
@@ -136,12 +134,12 @@ export const TechCanvas = () => {
     if (reduced) {
       pose(1.4);
     } else {
-      const clock = new THREE.Clock();
-      const loop = () => {
+      const start = performance.now();
+      const loop = (now: number) => {
         raf = requestAnimationFrame(loop);
-        if (visible) pose(clock.getElapsedTime());
+        if (visible) pose((now - start) / 1000);
       };
-      loop();
+      loop(start);
       observer = new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0.02 });
       observer.observe(mount);
     }

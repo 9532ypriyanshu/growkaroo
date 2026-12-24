@@ -23,7 +23,7 @@ export const SystemFlow = () => {
             >
               <Icon name={s.icon} className="h-5 w-5" />
             </span>
-            <p className={`display mt-4 text-lg font-black tracking-[-0.03em] ${active === i ? "text-white" : "text-bone"}`}>{s.t}</p>
+            <p className="copy-title mt-4 text-lg tracking-[-0.03em]">{s.t}</p>
             <p className={`mt-1.5 text-xs font-semibold leading-5 ${active === i ? "text-white/85" : "text-dust"}`}>{s.d}</p>
           </button>
         ))}

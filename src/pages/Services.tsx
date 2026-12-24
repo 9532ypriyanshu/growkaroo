@@ -22,7 +22,7 @@ export default function Services() {
             <span className="eyebrow text-bone">Services</span>
           </span>
           <h1 className="hero-title mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,6.5vw,5.4rem)]">
-            Grow Your Business With <span className="serif-italic font-normal text-brand-300">Expert-Led</span> Digital Services
+            Grow Your Business With <span className="heading-accent">Expert-Led Digital Services</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-ash sm:text-lg">
             Ten connected services under one roof. Open any service for the full breakdown — deliverables, process, tools, KPIs, packages and FAQs.

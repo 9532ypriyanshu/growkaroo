@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Icon } from "../components/Icon";
-import { SectionHead, CtaBand } from "../components/Bits";
+import { ContentImage, SectionHead, CtaBand } from "../components/Bits";
 import { Reveal } from "../components/Reveal";
 import { WORK, type Work } from "../data/work";
 
@@ -16,11 +16,12 @@ const ACCENTS = [
 
 function StackCard({ w, index, total }: { w: Work; index: number; total: number }) {
   const accent = ACCENTS[index % ACCENTS.length];
+  const reduce = useReducedMotion();
   return (
     <motion.article
-      initial={{ opacity: 0, y: 48 }}
+      initial={reduce ? false : { opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: false, margin: "0px 0px -24px 0px" }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="sticky mb-6 last:mb-0"
       style={{ top: `calc(92px + ${index * 14}px)` }}
@@ -91,7 +92,8 @@ function StackCard({ w, index, total }: { w: Work; index: number; total: number 
                 </span>
               </div>
               <div className="overflow-hidden">
-                <img
+                <ContentImage
+                  slug={w.slug}
                   src={w.image}
                   alt={`${w.client} — project website`}
                   loading="lazy"
@@ -100,7 +102,7 @@ function StackCard({ w, index, total }: { w: Work; index: number; total: number 
               </div>
             </div>
             <div className="absolute -bottom-1 right-3 hidden w-32 rotate-2 rounded-[1.4rem] border border-white/20 bg-[#0a0a0a] p-1.5 shadow-2xl sm:block lg:right-6 lg:w-40">
-              <img src={w.image} alt="" aria-hidden="true" loading="lazy" className="h-44 w-full rounded-[1.1rem] object-cover object-top lg:h-56" />
+              <ContentImage slug={w.slug} src={w.image} alt="" aria-hidden="true" loading="lazy" className="h-44 w-full rounded-[1.1rem] object-cover object-top lg:h-56" />
             </div>
           </div>
         </div>

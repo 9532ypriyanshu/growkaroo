@@ -18,7 +18,7 @@ export const Floating = () => {
         href={wa("Hi Grow Karoo, I want to discuss a project.")}
         target="_blank"
         rel="noopener noreferrer"
-        className="group fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full border border-white/12 bg-coal py-2.5 pl-2.5 pr-5 shadow-2xl transition hover:-translate-y-1 hover:border-whatsapp sm:flex"
+        className="group fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full border border-white/12 bg-coal py-2.5 pl-2.5 pr-5 shadow-2xl transition hover:-translate-y-1 hover:border-whatsapp lg:flex"
       >
         <span className="grid h-11 w-11 place-items-center rounded-full bg-whatsapp text-white">
           <Icon name="message-circle" className="h-5 w-5" />
@@ -40,7 +40,7 @@ export const Floating = () => {
       )}
 
       {/* Mobile sticky bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/12 bg-ink/95 p-2.5 backdrop-blur-xl lg:hidden">
+      <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/12 bg-ink/95 p-2.5 backdrop-blur-xl lg:hidden">
         <a href="tel:+919532682449" className="btn-pill h-12 border border-white/15 text-sm text-bone">
           <Icon name="phone-call" className="h-4 w-4 text-brand-300" /> Call now
         </a>

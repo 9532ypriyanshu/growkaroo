@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { Loader } from "./components/Loader";
 import { QuoteProvider } from "./components/QuoteContext";
 import { Layout } from "./components/Layout";
@@ -22,19 +22,18 @@ import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const reduceMotion = useReducedMotion();
+  const [loading, setLoading] = useState(!reduceMotion);
 
   useEffect(() => {
+    if (!loading) return;
     document.body.style.overflow = "hidden";
-    const t = window.setTimeout(() => {
-      setLoading(false);
-      document.body.style.overflow = "";
-    }, 1500);
+    const t = window.setTimeout(() => setLoading(false), 1500);
     return () => {
       window.clearTimeout(t);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [loading]);
 
   return (
     <BrowserRouter>
@@ -42,7 +41,7 @@ export default function App() {
       <QuoteProvider>
         <Layout>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home loading={loading} />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/work" element={<Work />} />

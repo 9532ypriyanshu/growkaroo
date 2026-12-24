@@ -11,7 +11,7 @@ export default function NotFound() {
         robots="noindex, follow"
       />
       <p className="eyebrow text-brand-300">Error 404</p>
-      <h1 className="hero-title mt-5 text-[clamp(3rem,12vw,10rem)]">Page not found.</h1>
+      <h1 className="hero-title mt-5">Page <span className="heading-accent">not found.</span></h1>
       <p className="mt-6 max-w-xl text-base leading-7 text-ash">
         The page you were looking for has moved or does not exist. Try the services page or message us on WhatsApp.
       </p>

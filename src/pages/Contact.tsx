@@ -180,7 +180,7 @@ export default function Contact() {
           {/* Right column: main form */}
           <div className="card-xl p-6 sm:p-10">
             <p className="eyebrow text-brand-300">Free consultation</p>
-            <h2 className="section-title mt-3 text-3xl sm:text-5xl">Send your requirement</h2>
+            <h2 className="section-title mt-3">Send your <span className="heading-accent">requirement</span></h2>
             <p className="mt-3 text-sm leading-6 text-ash">Your enquiry opens in WhatsApp or your email app — you stay in control.</p>
 
             <div className="mt-7 grid gap-3.5 sm:grid-cols-2">
@@ -229,7 +229,7 @@ export default function Contact() {
       </section>
 
       {/* Book a call */}
-      <section className="border-y border-white/10 bg-coal py-16 sm:py-24">
+      <section id="book-call" className="border-y border-white/10 bg-coal py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-8">
           <Reveal>
             <SectionHead align="center" eyebrow="Book a call" title={<>Pick a slot that <span className="serif-italic font-normal text-brand-300">suits you</span></>} sub="30 minutes, no obligation. We will review your current online presence and suggest the highest-return next step." />

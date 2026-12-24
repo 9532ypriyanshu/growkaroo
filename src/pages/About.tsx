@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
-import { PageHero, SectionHead, CtaBand } from "../components/Bits";
+import { PageHero, SectionHead, CtaBand, HeadingText } from "../components/Bits";
 import { TEAM, INDUSTRIES, COMPARISON, STORY, MISSION } from "../data/company";
 import { VALUES, PROMISES, LOCATION } from "../data/site";
 
@@ -43,7 +43,7 @@ export default function About() {
             <div className="mt-8 grid grid-cols-2 gap-4">
               {VALUES.map((v) => (
                 <div key={v.t} className="rounded-[1.75rem] border border-white/10 bg-coal p-6">
-                  <p className="display text-xl font-black tracking-[-0.03em] text-bone">{v.t}</p>
+                  <h3 className="value-title">{v.t}</h3>
                   <p className="mt-2 text-xs font-semibold leading-5 text-dust">{v.d}</p>
                 </div>
               ))}
@@ -52,7 +52,7 @@ export default function About() {
 
           <Reveal delay={0.1} className="space-y-5">
             <div className="overflow-hidden rounded-[2.5rem] border border-white/10">
-              <img src="\public\team.png" className="h-84 w-full object-cover  sm:h-120" />
+              <img src="/team.png" alt="The Grow Karoo team" className="h-84 w-full object-cover sm:h-120" />
             </div>
             <div className="card-brand p-8">
               <p className="eyebrow text-white/80">Our mission</p>
@@ -146,7 +146,7 @@ export default function About() {
           <div className="card-bone mt-10 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center sm:p-12">
             <div>
               <p className="eyebrow text-ink/60">Where we work</p>
-              <h3 className="section-title mt-3 text-3xl sm:text-4xl">{LOCATION.short}</h3>
+              <h3 className="section-title mt-3"><HeadingText>{LOCATION.short}</HeadingText></h3>
               <p className="mt-3 max-w-xl text-sm leading-7 text-ink/70">{LOCATION.note}</p>
             </div>
             <Link to="/careers" className="btn-pill h-14 shrink-0 bg-ink px-8 text-sm text-bone">

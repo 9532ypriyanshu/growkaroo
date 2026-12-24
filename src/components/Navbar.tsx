@@ -27,20 +27,33 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
   const lastYRef = useRef(0);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const hideServices = useRef<number | undefined>(undefined);
   const location = useLocation();
+  const home = location.pathname === "/";
   const { openQuote } = useQuote();
+
+  const enterServices = () => {
+    window.clearTimeout(hideServices.current);
+    setServicesOpen(true);
+  };
+
+  // Allow the pointer to cross the gap between the link and the panel.
+  const leaveServices = () => {
+    window.clearTimeout(hideServices.current);
+    hideServices.current = window.setTimeout(() => setServicesOpen(false), 220);
+  };
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
+      // Keep the glass bar over the retreating hero, then release it at the preview.
+      const threshold = home ? window.innerHeight * 0.8 : 160;
       setScrolled(y > 16);
-      // Hide on scroll down (past 160px, with a small dead-zone so it does
-      // not flicker), show again on scroll up or near the top of the page.
       const last = lastYRef.current;
-      if (y > 160 && y > last + 6) {
+      if (y > threshold && y > last + 6) {
         setHidden(true);
         lastYRef.current = y;
-      } else if (y < last - 6 || y <= 160) {
+      } else if (y < last - 6 || y <= threshold) {
         setHidden(false);
         lastYRef.current = y;
       }
@@ -48,13 +61,25 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [home]);
 
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
     setHidden(false);
-  }, [location.pathname]);
+    return () => window.clearTimeout(hideServices.current);
+  }, [location.key]);
+
+  useEffect(() => {
+    if (!mobileOpen && !servicesOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      setServicesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen, servicesOpen]);
 
   return (
     <header
@@ -74,11 +99,12 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
         <div className="hidden shrink-0 items-center gap-0.5 min-[1240px]:flex">
           {NAV.map((item) =>
             item.hasMenu ? (
-              <div key={item.to} className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
+              <div key={item.to} className="relative" onMouseEnter={enterServices} onMouseLeave={leaveServices}>
                 <NavLink
                   to={item.to}
+                  aria-expanded={servicesOpen}
                   className={({ isActive }) =>
-                    `flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold transition xl:px-2.5 ${
+                    `flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold transition min-[1350px]:px-2.5 ${
                       isActive ? "bg-white/10 text-bone" : "text-ash hover:text-bone"
                     }`
                   }
@@ -112,7 +138,7 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
                 to={item.to}
                 aria-label={item.to === "/tech" ? "Tools & Technology" : undefined}
                 className={({ isActive }) =>
-                  `shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold transition xl:px-2.5 ${isActive ? "bg-white/10 text-bone" : "text-ash hover:text-bone"}`
+                  `shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold transition min-[1350px]:px-2.5 ${isActive ? "bg-white/10 text-bone" : "text-ash hover:text-bone"}`
                 }
               >
                 {item.label}
@@ -125,10 +151,10 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
           <button
             onClick={onSearch}
             aria-label="Search the site"
-            className="hidden h-10 items-center gap-2 rounded-full border border-white/12 px-3.5 text-xs font-semibold text-ash transition hover:border-white/30 hover:text-bone xl:flex"
+            className="hidden h-10 w-10 items-center justify-center gap-2 rounded-full border border-white/12 text-xs font-semibold text-ash transition hover:border-white/30 hover:text-bone min-[1240px]:flex min-[1350px]:w-auto min-[1350px]:px-3.5"
           >
             <Icon name="search" className="h-4 w-4" />
-            <span className="hidden xl:inline">Search</span>
+            <span className="hidden min-[1350px]:inline">Search</span>
             <kbd className="hidden rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-dust min-[1400px]:inline">⌘K</kbd>
           </button>
           <button
@@ -140,6 +166,7 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
           <button
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
             className="grid h-11 w-11 place-items-center rounded-full border border-white/12 text-bone min-[1240px]:hidden"
           >
             <Icon name={mobileOpen ? "x" : "menu"} className="h-5 w-5" />
@@ -151,11 +178,13 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
       <AnimatePresence>
         {servicesOpen && (
           <motion.div
+            onMouseEnter={enterServices}
+            onMouseLeave={leaveServices}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mt-3 hidden overflow-hidden rounded-[2rem] border border-white/12 bg-coal/95 shadow-2xl backdrop-blur-xl min-[1240px]:block lg:mx-auto lg:max-w-[1400px]"
+            className="mt-3 hidden max-h-[calc(100dvh-108px)] overflow-y-auto overscroll-contain rounded-[2rem] border border-white/12 bg-coal/95 shadow-2xl backdrop-blur-xl min-[1240px]:block lg:mx-auto lg:max-w-[1400px]"
           >
             <div className="mx-auto grid max-w-[1400px] gap-6 px-8 py-8 lg:grid-cols-[1.75fr_1fr]">
               <div>
@@ -181,13 +210,13 @@ export const Navbar = ({ onSearch }: { onSearch: () => void }) => {
               <div className="card-brand flex flex-col justify-between p-7">
                 <div>
                   <p className="eyebrow text-white/80">Not sure where to start?</p>
-                  <h3 className="section-title mt-3 text-2xl">Take the 60-second service finder</h3>
+                  <h3 className="section-title mt-3">Take the 60-second <span className="heading-accent">service finder</span></h3>
                   <p className="mt-3 text-sm leading-6 text-white/80">
                     Answer four quick questions and get a recommended service stack with realistic pricing.
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2.5">
-                  <Link to="/services" className="btn-pill h-11 bg-white px-5 text-sm text-ink">
+                  <Link to="/services#finder" className="btn-pill h-11 bg-white px-5 text-sm text-ink">
                     Start the finder <Icon name="arrow-right" className="h-4 w-4" />
                   </Link>
                   <a

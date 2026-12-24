@@ -1,7 +1,6 @@
 import { Link, useParams } from "react-router-dom";
-import { Icon } from "../components/Icon";
-import { Reveal } from "../components/Reveal";
-import { CtaBand } from "../components/Bits";
+import { BlogCard } from "../components/BlogCard";
+import { CtaBand, HeadingText } from "../components/Bits";
 import { POSTS, getPost } from "../data/posts";
 import { BRAND } from "../data/site";
 import { Seo } from "../components/Seo";
@@ -13,11 +12,13 @@ export default function BlogPost() {
   if (!p) return <NotFound />;
 
   const others = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const cover = `/blog/${p.slug}.webp`;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: p.title,
     description: p.excerpt,
+    image: `${BRAND.site}${cover}`,
     author: { "@type": "Organization", name: BRAND.name },
     publisher: {
       "@type": "Organization",
@@ -34,51 +35,55 @@ export default function BlogPost() {
         description={p.excerpt}
         keywords={`${p.category}, ${p.title}, Grow Karoo blog, digital marketing UP, Lucknow, Raebareli, Kanpur, Prayagraj`}
         type="article"
+        image={`${BRAND.site}${cover}`}
         jsonLd={articleJsonLd}
       />
-      <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-14 sm:pt-40 sm:pb-20">
-        <div className="grain absolute inset-0 opacity-60" />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
-          <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-dust">
+      <section className="blog-post-head">
+        <div className="blog-post-intro">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ash">
             <Link to="/" className="hover:text-bone">Home</Link>
             <span>/</span>
             <Link to="/blog" className="hover:text-bone">Blog</Link>
             <span>/</span>
-            <span className="text-bone">{p.category}</span>
+            <Link to={`/blog?topic=${p.category}`} className="text-brand-300 hover:text-bone">{p.category}</Link>
           </nav>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300">{p.category}</span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dust">{p.read}</span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dust">{p.date}</span>
+          <h1><HeadingText>{p.title}</HeadingText></h1>
+          <p>{p.excerpt}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-ash sm:text-sm">
+            <span className="text-bone">By {p.author}</span>
+            <span>{p.read}</span>
+            <span>{p.date}</span>
           </div>
-
-          <h1 className="hero-title mt-6 text-[clamp(2.1rem,5.6vw,4.4rem)]">{p.title}</h1>
-          <p className="mt-6 text-base leading-8 text-ash sm:text-lg">{p.excerpt}</p>
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-dust">By {p.author}</p>
         </div>
+        <img src={cover} width="1024" height="508" alt="" />
       </section>
 
-      <article className="mx-auto max-w-3xl px-4 py-14 sm:px-8 sm:py-20">
-        <Reveal>
-          <div className="prose-gk" dangerouslySetInnerHTML={{ __html: p.content }} />
-        </Reveal>
+      <article className="blog-reader">
+        <nav aria-label="Questions in this guide" className="blog-questions">
+          <p className="eyebrow text-brand-300">Questions in this guide</p>
+          <ol>
+            {p.sections.map(({ question }, i) => (
+              <li key={question}>
+                <a href={`#question-${i + 1}`}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{question}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="prose-gk">
+          {p.sections.map(({ question, answer }, i) => (
+            <section key={question} aria-labelledby={`question-${i + 1}`}>
+              <h2 id={`question-${i + 1}`} tabIndex={-1}><HeadingText>{question}</HeadingText></h2>
+              <div dangerouslySetInnerHTML={{ __html: answer }} />
+            </section>
+          ))}
+        </div>
       </article>
 
       <section className="border-t border-white/10 bg-coal py-16 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-          <h2 className="section-title text-3xl sm:text-4xl">More guides</h2>
+          <h2 className="section-title"><HeadingText>More guides</HeadingText></h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {others.map((o) => (
-              <Link key={o.slug} to={`/blog/${o.slug}`} className="group card-xl flex h-full flex-col p-7 transition hover:-translate-y-1 hover:border-white/25">
-                <span className="rounded-full border border-white/12 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-brand-300 w-fit">{o.category}</span>
-                <h3 className="display mt-5 text-xl font-black leading-tight tracking-[-0.03em] text-bone">{o.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-ash">{o.excerpt}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-300">
-                  Read <Icon name="arrow-up-right" className="h-4 w-4" />
-                </span>
-              </Link>
-            ))}
+            {others.map((post) => <BlogCard key={post.slug} post={post} />)}
           </div>
         </div>
       </section>

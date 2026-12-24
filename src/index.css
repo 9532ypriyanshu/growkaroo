@@ -1,423 +1,164 @@
-@import "tailwindcss";
+@import "./growkaroo.css";
+@import "./pages/Home.css";
+@import "./scroll.css";
 
-@theme {
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  --color-ink: #050505;
-  --color-coal: #0b0b0b;
-  --color-graphite: #131313;
-  --color-smoke: #1b1b1b;
-  --color-line: #2a2a2a;
-  --color-bone: #f3f0ea;
-  --color-ash: #a1a1a1;
-  --color-dust: #6e6e6e;
-  --color-brand: #237ff5;
-  --color-brand-300: #87c5ff;
-  --color-brand-600: #0961d8;
-  --color-mint: #29c7a6;
-  --color-whatsapp: #25d366;
+/* Serve the site's variable fonts locally, including Archivo's width axis. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo.woff2") format("woff2");
 }
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 96px;
-    background-color: #050505;
-    color-scheme: dark;
-  }
-  /* Prevent grid blowout on small screens: every grid starts as a single
-     zero-min-width column until a responsive grid-cols-* utility takes over. */
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  body {
-    font-family: var(--font-sans);
-    background-color: #050505;
-    color: #f3f0ea;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  ::selection {
-    background: #237ff5;
-    color: #fff;
-  }
-  h1, h2, h3, h4, .display {
-    font-family: var(--font-display);
-  }
-}
-
-/* ---------- Typography system ---------- */
-.font-wide {
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
-}
-.font-cond {
-  font-stretch: 72%;
-  font-variation-settings: "wdth" 72;
-}
-.font-semiwide {
-  font-stretch: 112%;
-  font-variation-settings: "wdth" 112;
-}
-.serif-italic {
-  font-family: var(--font-serif);
+@font-face {
+  font-family: "Archivo";
   font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
   font-weight: 400;
-  letter-spacing: -0.01em;
+  font-style: italic;
+  font-display: swap;
+  src: url("/fonts/instrumentserif-italic.woff2") format("woff2");
 }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+@font-face {
+  font-family: "Instrument Serif";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/instrumentserif.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/jetbrainsmono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/manrope.woff2") format("woff2");
+}
+
+/* Wide geometric capitals for titles; a narrower cut for compact headings. */
+@font-face {
+  font-family: "Karoo Orbit";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 76% 100%;
+  font-display: swap;
+  src: url("/fonts/karoo-orbit.woff2") format("woff2");
+}
+:root {
+  --heading-ink: var(--color-bone);
+  --heading-stops: var(--color-brand), #51b7f8, var(--color-mint);
+  --support-color: var(--color-ash);
+}
+:is(.card-brand, .bg-brand) {
+  --heading-stops: #c5e6ff, #acdeff, #89ffe2;
+  --support-color: var(--color-bone);
+}
+:is(.card-bone, .bg-bone) {
+  --heading-ink: #121212;
+  --heading-stops: var(--color-brand-600), #0877c4, #047f6a;
+  --support-color: #505050;
+}
+
+:is(h1, h2, h3, h4, h5, h6, [role="heading"], .copy-title), .prose-gk :is(h2, h3) {
+  font-family: "Karoo Orbit", var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
+  letter-spacing: normal;
   text-transform: uppercase;
-  font-weight: 500;
+  line-height: 1.23;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--heading-ink);
 }
-.text-stroke {
-  -webkit-text-stroke: 1px rgba(243, 240, 234, 0.3);
+:is(h1, .section-title, .hero-title, .blog-heading h2, h3.font-cond-heavy) {
+  font-stretch: normal;
+  font-variation-settings: normal;
+  line-height: 1.05;
+}
+h1 { font-size: clamp(min(8.7vw, 2.9rem), 5.36vw, 4.95rem); }
+h2.section-title { font-size: clamp(min(6.95vw, 1.9rem), 3.7vw, 3.25rem); }
+h2.hero-title { font-size: clamp(min(6.35vw, 1.8rem), 3.35vw, 3rem); }
+h2.display, .prose-gk h2 { font-size: clamp(1.28rem, 1.8vw, 1.6rem); }
+.card-xl h2.section-title { font-size: clamp(1.28rem, 2.5vw, 2.3rem); }
+h3:not(.eyebrow) { font-size: clamp(1rem, 1.27vw, 1.18rem); }
+h3.section-title { font-size: clamp(1.27rem, 1.86vw, 1.75rem); }
+h3.font-cond-heavy { font-size: clamp(1.42rem, 2.65vw, 2.4rem); }
+h3.display:has(.heading-accent) { font-size: clamp(1.15rem, 1.55vw, 1.5rem); }
+span.copy-title, p.copy-title {
+  min-width: 0;
+  font-size: clamp(.9125rem, 1.14vw, 1.05rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+:where(h1, h2, h3, h4, h5, h6, [role="heading"], .copy-title) :is(.heading-accent, .serif-italic) {
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background-image: linear-gradient(90deg, var(--heading-stops));
+  background-clip: text;
   color: transparent;
 }
-.text-stroke-strong {
-  -webkit-text-stroke: 1.5px rgba(243, 240, 234, 0.85);
+/* The smaller line follows the heading's alignment and wraps independently. */
+:is(h1, h2, h3) > :is(.heading-accent, .serif-italic, .accent-line) {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: max(.53em, 1rem);
+  line-height: 1.13;
+  margin-top: .22em;
+}
+.text-center > :is(h1, h2, h3) > :is(.heading-accent, .serif-italic),
+.blog-heading .heading-accent { margin-inline: auto; }
+:is(h3.display, .blog-card-title, .prose-gk h2) > .heading-accent {
+  font-size: max(.75em, .87rem);
+  line-height: 1.24;
+}
+@media (max-width: 639px) {
+  h1.hero-title > :is(.serif-italic, .heading-accent) { font-size: .58em; }
+  h3.value-title {
+    font-size: clamp(11px, 5.4vw - 6.5px, 1rem);
+    font-variation-settings: "wdth" 76;
+    white-space: nowrap;
+  }
+}
+
+/* Compact or single-word headings without a separately marked phrase. */
+:is(h1, h2, h3, h4, h5, h6, [role="heading"], .copy-title):not(:has(.heading-accent, .serif-italic)) {
+  width: fit-content;
+  background-image: linear-gradient(105deg, var(--heading-ink) 38%, var(--heading-stops));
+  background-clip: text;
   color: transparent;
 }
-.hero-title {
-  font-family: var(--font-display);
-  font-weight: 900;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-  font-stretch: 118%;
-  font-variation-settings: "wdth" 118;
-}
-/* Heavy condensed display style (reference-style) — applied per word so
-   paired serif accent words keep their own font untouched. */
-.font-cond-heavy {
-  font-stretch: 62%;
-  font-variation-settings: "wdth" 62;
-  font-weight: 900;
-}
-.section-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  font-stretch: 108%;
-  font-variation-settings: "wdth" 108;
-}
+:is(h2, h3).text-center, .text-center > :is(h2, h3) { margin-inline: auto; }
 
-/* ---------- Surfaces ---------- */
-.card-xl {
-  border-radius: 2.5rem;
-  background: #131313;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+/* Descriptions and reading copy, without overriding controls or status messages. */
+:is(h1, h2, h3, h4, .copy-title, .eyebrow) + p:not(.font-mono, .display),
+:where(main, footer) p:is(.text-ash, .text-dust, .serif-italic):not(.font-mono, .eyebrow, .truncate),
+main .prose-gk, main .stat-label {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--support-color);
 }
-.card-bone {
-  border-radius: 2.5rem;
-  background: #f3f0ea;
-  color: #050505;
+main :is(h1, h2) + p:not(.studio-description, .font-mono) {
+  line-height: 1.65;
+  text-wrap: balance;
 }
-.card-brand {
-  border-radius: 2.5rem;
-  background: linear-gradient(140deg, #2f8bff 0%, #0961d8 55%, #083d8f 100%);
-  color: #fff;
-}
-@media (max-width: 640px) {
-  .card-xl,
-  .card-bone,
-  .card-brand {
-    border-radius: 1.9rem;
-  }
-}
-.hairline {
-  border-color: rgba(255, 255, 255, 0.1);
-}
-.grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.grid-lines {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* ---------- Buttons ---------- */
-@layer components {
-  .btn-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    border-radius: 9999px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  }
-  .btn-pill:hover {
-    transform: translateY(-2px);
-  }
-  .btn-pill:active {
-    transform: translateY(0);
-  }
-}
-
-/* ---------- Motion ---------- */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-/* Reviews marquee: duplicated content slides continuously left → right,
-   pauses on hover, and stops entirely for reduced-motion users. */
-@keyframes review-scroll {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-.review-track {
-  display: flex;
-  width: max-content;
-  animation: review-scroll 55s linear infinite;
-  will-change: transform;
-}
-.reviews-marquee:hover .review-track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .review-track {
-    animation: none;
-  }
-}
-@keyframes pulseDot {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(41, 199, 166, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(41, 199, 166, 0);
-  }
-}
-.live-dot {
-  animation: pulseDot 1.9s ease-in-out infinite;
-}
-@keyframes barGrow {
-  from {
-    transform: scaleY(0.12);
-    opacity: 0.3;
-  }
-  to {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-.chart-bar {
-  transform-origin: bottom;
-  animation: barGrow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-/* ---------- Forms ---------- */
-.field {
-  width: 100%;
-  border-radius: 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  padding: 0.95rem 1.05rem;
-  font-size: 0.93rem;
-  color: #f3f0ea;
-  outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.field::placeholder {
-  color: #6e6e6e;
-}
-.field:focus {
-  border-color: #237ff5;
-  background: rgba(255, 255, 255, 0.07);
-}
-.field option {
-  background: #131313;
-  color: #f3f0ea;
-}
-
-input[type="range"].gk-range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: #2a2a2a;
-  outline: none;
-}
-input[type="range"].gk-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #f3f0ea;
-  border: 4px solid #237ff5;
-  cursor: pointer;
-}
-input[type="range"].gk-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #f3f0ea;
-  border: 4px solid #237ff5;
-  cursor: pointer;
-}
-
-/* ---------- Blog prose ---------- */
-.prose-gk {
-  color: #c9c9c9;
-  font-size: 1.02rem;
-  line-height: 1.85;
-}
-.prose-gk h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 105%;
-  letter-spacing: -0.03em;
-  color: #f3f0ea;
-  font-size: 1.65rem;
-  line-height: 1.15;
-  margin: 2.6rem 0 1rem;
-}
-.prose-gk h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: #f3f0ea;
-  font-size: 1.2rem;
-  margin: 2rem 0 0.6rem;
-}
-.prose-gk p {
-  margin: 1rem 0;
-}
-.prose-gk ul,
-.prose-gk ol {
-  margin: 1rem 0;
-  padding-left: 1.35rem;
-}
-.prose-gk ul {
-  list-style: disc;
-}
-.prose-gk ol {
-  list-style: decimal;
-}
-.prose-gk li {
-  margin: 0.55rem 0;
-  padding-left: 0.25rem;
-}
-.prose-gk li::marker {
-  color: #237ff5;
-}
-.prose-gk strong {
-  color: #f3f0ea;
-  font-weight: 700;
-}
-.prose-gk a {
-  color: #87c5ff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.prose-gk code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 0.12rem 0.4rem;
-  border-radius: 0.4rem;
-}
-.prose-gk blockquote {
-  border-left: 3px solid #237ff5;
-  background: rgba(35, 127, 245, 0.08);
-  padding: 1.1rem 1.3rem;
-  border-radius: 0.9rem;
-  margin: 1.6rem 0;
-  color: #f3f0ea;
-  font-weight: 600;
-}
-.prose-gk .table-wrap {
-  overflow-x: auto;
-  margin: 1.6rem 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.4rem;
-}
-.prose-gk table {
-  width: 100%;
-  min-width: 560px;
-  border-collapse: collapse;
-}
-.prose-gk th {
-  background: rgba(255, 255, 255, 0.05);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #a1a1a1;
-  text-align: left;
-  padding: 0.95rem 1.1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-.prose-gk td {
-  padding: 0.95rem 1.1rem;
-  font-size: 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  vertical-align: top;
-}
-.prose-gk tr:last-child td {
-  border-bottom: 0;
-}
-
-/* ---------- Scrollbar ---------- */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #050505;
-}
-::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3d3d3d;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+main p.eyebrow, [role="dialog"] p.eyebrow { color: var(--color-bone); }
+.card-bone p.eyebrow { color: var(--color-ink); }

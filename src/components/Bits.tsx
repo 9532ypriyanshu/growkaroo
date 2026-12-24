@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { Fragment, isValidElement, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
 import type { Service, ServicePackage } from "../data/types";
@@ -8,6 +8,17 @@ import { inr, wa } from "../lib/format";
 import { useQuote } from "./QuoteContext";
 
 /* ------------------------------------------------------------------ */
+
+// Keep authored emphasis and animated words intact. Split plain titles at a phrase boundary.
+export function HeadingText({ children }: { children: ReactNode }) {
+  const text = isValidElement<{ children: ReactNode }>(children) && children.type === Fragment
+    ? children.props.children : children;
+  if (typeof text !== "string" || !text.includes(" ")) return children;
+  const words = text.split(" ");
+  const boundary = words.findIndex((word, i) => i > 0 && (/[:—]$/.test(words[i - 1]) || /^\([^)]*$/.test(word)));
+  const split = boundary > 0 ? boundary : Math.ceil(words.length / 2);
+  return <>{words.slice(0, split).join(" ")} <span className="heading-accent">{words.slice(split).join(" ")}</span></>;
+}
 
 export const SectionHead = ({
   eyebrow,
@@ -24,24 +35,17 @@ export const SectionHead = ({
 }) => (
   <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-4xl"}>
     <p className={`eyebrow ${light ? "text-white/70" : "text-brand-300"}`}>{eyebrow}</p>
-    <h2 className={`section-title mt-4 text-[clamp(2.1rem,5.2vw,4.3rem)] ${light ? "text-white" : "text-bone"}`}>{title}</h2>
+    <h2 className={`section-title mt-4 text-[clamp(2.1rem,5.2vw,4.3rem)] ${light ? "text-white" : "text-bone"}`}><HeadingText>{title}</HeadingText></h2>
     {sub && <p className={`mt-5 max-w-2xl text-base leading-7 ${align === "center" ? "mx-auto" : ""} ${light ? "text-white/80" : "text-ash"}`}>{sub}</p>}
   </div>
 );
 
-export const Marquee = ({ items, outlined = false }: { items: string[]; outlined?: boolean }) => (
-  <div className="overflow-hidden border-y border-white/10 bg-ink py-6">
-    <div className="marquee-track items-center gap-10">
-      {[...items, ...items].map((t, i) => (
-        <span key={i} className="flex items-center gap-10">
-          <span
-            className={`display whitespace-nowrap text-[clamp(1.9rem,4.4vw,3.6rem)] font-black leading-none tracking-[-0.04em] ${
-              outlined ? "text-stroke" : "text-bone"
-            }`}
-          >
-            {t}
-          </span>
-          <span className="h-3 w-3 shrink-0 rounded-full bg-brand" />
+export const Marquee = ({ items }: { items: { label: string; to: string }[] }) => (
+  <div className="overflow-hidden">
+    <div className="marquee-track whitespace-nowrap">
+      {[...items, ...items].map(({ label, to }, i) => (
+        <span key={i} className="flex shrink-0 items-center" aria-hidden={i >= items.length || undefined}>
+          <Link to={to} tabIndex={i >= items.length ? -1 : undefined}>{label}</Link>
         </span>
       ))}
     </div>
@@ -80,7 +84,7 @@ export const Accordion = ({ items, defaultOpen = 0 }: { items: { q: string; a: s
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-6 p-6 text-left sm:p-7"
             >
-              <span className="display text-lg font-bold leading-snug tracking-[-0.02em] text-bone sm:text-xl">{f.q}</span>
+              <span className="copy-title text-lg leading-snug tracking-[-0.03em] sm:text-xl"><HeadingText>{f.q}</HeadingText></span>
               <span
                 className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border transition ${
                   isOpen ? "rotate-45 border-brand bg-brand text-white" : "border-white/15 text-ash"
@@ -118,7 +122,7 @@ export const PageHero = ({
         <span className="live-dot h-2 w-2 rounded-full bg-mint" />
         <span className="eyebrow text-bone">{eyebrow}</span>
       </span>
-      <h1 className="hero-title mt-6 max-w-5xl text-[clamp(2.4rem,7vw,6.2rem)]">{title}</h1>
+      <h1 className="hero-title mt-6 max-w-5xl text-[clamp(2.4rem,7vw,6.2rem)]"><HeadingText>{title}</HeadingText></h1>
       {sub && <p className="mt-7 max-w-3xl text-base leading-8 text-ash sm:text-lg">{sub}</p>}
       {chips.length > 0 && (
         <div className="mt-7 flex flex-wrap gap-2">
@@ -149,7 +153,7 @@ export const CtaBand = ({
         <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow text-white/80">Let’s talk</p>
-            <h2 className="hero-title mt-5 text-[clamp(2.2rem,6vw,5rem)] text-white">{title}</h2>
+            <h2 className="hero-title mt-5 text-[clamp(2.2rem,6vw,5rem)] text-white"><HeadingText>{title}</HeadingText></h2>
             <p className="mt-6 max-w-2xl text-base leading-7 text-white/85">{sub}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
@@ -173,6 +177,21 @@ export const CtaBand = ({
 
 /* ----------------------------- Cards ----------------------------- */
 
+// Keep the original imagery whenever available, with a local copy of a
+// matching subject if an external image host is unavailable or blocks embeds.
+export function ContentImage({ slug, src, alt, ...props }: ComponentPropsWithoutRef<"img"> & { slug: string }) {
+  const [failed, setFailed] = useState<string>();
+  const useFallback = !src || failed === src;
+  return (
+    <img
+      {...props}
+      src={useFallback ? `/fallbacks/${slug}.webp` : src}
+      alt={alt}
+      onError={useFallback ? undefined : () => setFailed(src)}
+    />
+  );
+}
+
 export const ServiceCard = ({ service: s }: { service: Service; index?: number }) => (
   <Link
     to={`/services/${s.slug}`}
@@ -195,13 +214,11 @@ export const ServiceCard = ({ service: s }: { service: Service; index?: number }
         <span className="absolute inset-0 grid place-items-center text-brand-300/40">
           <Icon name={s.icon} className="h-12 w-12" />
         </span>
-        <img
+        <ContentImage
+          slug={s.slug}
           src={s.image}
           alt={s.name}
           loading="lazy"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
           className="relative h-44 w-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
         />
       </div>
@@ -219,7 +236,7 @@ export const ServiceCard = ({ service: s }: { service: Service; index?: number }
       ))}
     </div>
 
-    <h3 className="display mt-4 text-[1.45rem] font-black leading-[1.08] tracking-[-0.03em] text-bone">{s.name}</h3>
+    <h3 className="display mt-4 text-[1.45rem] font-black leading-[1.08] tracking-[-0.03em] text-bone"><HeadingText>{s.name}</HeadingText></h3>
     <p className="mt-2 line-clamp-2 text-sm leading-6 text-ash">{s.tagline}</p>
 
     <div className="mt-auto pt-6">
@@ -245,7 +262,8 @@ export const ServiceCard = ({ service: s }: { service: Service; index?: number }
 export const WorkCard = ({ work: w }: { work: Work }) => (
   <Link to={`/work/${w.slug}`} className="group card-xl flex flex-col overflow-hidden transition duration-500 hover:-translate-y-1.5 hover:border-white/25">
     <div className="relative h-64 overflow-hidden sm:h-80">
-      <img
+      <ContentImage
+        slug={w.slug}
         src={w.image}
         alt={w.client}
         loading="lazy"
@@ -256,7 +274,7 @@ export const WorkCard = ({ work: w }: { work: Work }) => (
         {w.industry}
       </span>
       <div className="absolute inset-x-6 bottom-6">
-        <h3 className="display text-3xl font-black leading-none tracking-[-0.035em] text-bone sm:text-4xl">{w.client}</h3>
+        <h3 className="display text-3xl font-black leading-none tracking-[-0.035em] text-bone sm:text-4xl"><HeadingText>{w.client}</HeadingText></h3>
       </div>
     </div>
 
@@ -351,12 +369,12 @@ export const PackageCard = ({ pkg: p, serviceSlug }: { pkg: ServicePackage; serv
 };
 
 export const StatStrip = ({ items }: { items: { v: string; l: string }[] }) => (
-  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+  <ul className="stat-strip grid grid-cols-2 gap-3 pt-6 sm:gap-4 sm:pt-10 lg:grid-cols-3 lg:pt-12" aria-label="Grow Karoo at a glance">
     {items.map((s) => (
-      <div key={s.l} className="rounded-[1.75rem] border border-white/10 bg-coal p-5 text-center">
-        <p className="display text-2xl font-black tracking-[-0.04em] text-bone sm:text-3xl">{s.v}</p>
-        <p className="mt-2 text-[11px] font-semibold leading-4 text-dust">{s.l}</p>
-      </div>
+      <li key={s.l}>
+        <strong className="copy-title">{s.v}</strong>
+        <span className="stat-label text-bone/75">{s.l}</span>
+      </li>
     ))}
-  </div>
+  </ul>
 );

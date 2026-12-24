@@ -9,7 +9,7 @@ const Slider = ({ label, value, min, max, step, display, onChange }: { label: st
       <span className="text-xs font-bold uppercase tracking-wider text-dust">{label}</span>
       <span className="display text-lg font-black tracking-[-0.03em] text-bone">{display}</span>
     </div>
-    <input type="range" className="gk-range mt-3" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    <input type="range" aria-label={label} className="gk-range mt-3" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
   </div>
 );
 

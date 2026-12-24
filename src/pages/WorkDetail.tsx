@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
-import { CtaBand, SectionHead, WorkCard } from "../components/Bits";
+import { ContentImage, CtaBand, HeadingText, SectionHead, WorkCard } from "../components/Bits";
 import { WORK, getWork } from "../data/work";
 import { BRAND } from "../data/site";
 import { Seo } from "../components/Seo";
@@ -45,7 +45,7 @@ export default function WorkDetail() {
           <span className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300">
             {w.industry} · {w.duration}
           </span>
-          <h1 className="hero-title mt-6 text-[clamp(2.3rem,6.6vw,5.6rem)]">{w.client}</h1>
+          <h1 className="hero-title mt-6 text-[clamp(2.3rem,6.6vw,5.6rem)]"><HeadingText>{w.client}</HeadingText></h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-ash sm:text-lg">{w.summary}</p>
 
           <div className="mt-8 flex flex-wrap gap-2">
@@ -63,7 +63,7 @@ export default function WorkDetail() {
         <div className="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
           <Reveal>
             <div className="overflow-hidden rounded-[2.5rem] border border-white/10">
-              <img src={w.image} alt={w.client} className="h-72 w-full object-cover sm:h-[420px]" />
+              <ContentImage slug={w.slug} src={w.image} alt={w.client} className="h-72 w-full object-cover sm:h-[420px]" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>

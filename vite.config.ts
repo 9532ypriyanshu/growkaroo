@@ -4,11 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig(async ({ mode }) => {
-  const plugins = [
-    react(),
-    tailwindcss(),
-  ];
-
+  const plugins = [react(), tailwindcss()];
   try {
     // @ts-ignore
     const m = await import('./.vite-source-tags.js');
@@ -24,9 +20,6 @@ export default defineConfig(async ({ mode }) => {
   return {
     plugins,
     build: {
-      outDir: 'cf-dist',
-      emptyOutDir: true,
-      minify: 'esbuild' as const,
       rollupOptions: {
         output: {
           manualChunks: {

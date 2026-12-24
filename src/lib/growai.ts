@@ -94,7 +94,7 @@ export const answerGrowAI = (rawInput: string): GrowAnswer => {
   if (has(t, "career", "hiring", "job", "naukri", "vacancy", "commission", "business development", "bde", "apply", "kaam chahiye")) {
     return {
       text: `Filhaal sirf ek role open hai: Business Development Executive (Freelance Growth Partner).\n\n• Har completed project par 15% commission\n• Location: Lucknow, Kanpur, Raebareli, Lalganj, UP, India\n• Baaki saare department roles abhi closed hain\n\nCareers page par role details, real package prices par 15% ke examples, ek commission calculator aur apply form hai. Form submit karne par saari details ke saath WhatsApp message khulta hai.`,
-      slug: "careers",
+      slug: "/careers",
       linkLabel: "Careers page dekho — 15% commission role",
     };
   }
@@ -183,7 +183,7 @@ export const answerGrowAI = (rawInput: string): GrowAnswer => {
   if (has(t, "portfolio", "work dekho", "hamara work", "our work", "projects", "reviews", "review")) {
     return {
       text: `Hamare projects aur client reviews website ke Work aur Reviews pages par listed hain — wahin real case studies milengi. Main yahan koi number ya claim invent nahi karunga jo website par na ho.`,
-      slug: "work",
+      slug: "/work",
       linkLabel: "Work page dekho",
     };
   }
