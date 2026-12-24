@@ -52,7 +52,7 @@ export default function About() {
 
           <Reveal delay={0.1} className="space-y-5">
             <div className="overflow-hidden rounded-[2.5rem] border border-white/10">
-              <img src="\public\team.png" className="h-84 w-full object-cover  sm:h-120" />
+              <img src="public\team.png" className="h-84 w-full object-cover  sm:h-120" />
             </div>
             <div className="card-brand p-8">
               <p className="eyebrow text-white/80">Our mission</p>
