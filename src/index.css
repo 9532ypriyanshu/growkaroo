@@ -58,9 +58,12 @@
   src: url("/fonts/karoo-orbit.woff2") format("woff2");
 }
 :root {
-  --heading-ink: var(--color-bone);
+  --heading-ink: #fff;
   --heading-stops: var(--color-brand), #51b7f8, var(--color-mint);
   --support-color: var(--color-ash);
+}
+:is(h1, h2.hero-title, h2.section-title, .blog-heading h2, .stat-strip) {
+  --heading-ink: var(--color-bone);
 }
 :is(.card-brand, .bg-brand) {
   --heading-stops: #c5e6ff, #acdeff, #89ffe2;
@@ -109,6 +112,10 @@ span.copy-title, p.copy-title {
   font-variation-settings: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
+  color: inherit;
+}
+/* Reserve gradient accents for hero and large section headings. */
+:where(h1, h2.hero-title, h2.section-title, .blog-heading h2) :is(.heading-accent, .serif-italic) {
   background-image: linear-gradient(90deg, var(--heading-stops));
   background-clip: text;
   color: transparent;
@@ -140,6 +147,8 @@ span.copy-title, p.copy-title {
 /* Compact or single-word headings without a separately marked phrase. */
 :is(h1, h2, h3, h4, h5, h6, [role="heading"], .copy-title):not(:has(.heading-accent, .serif-italic)) {
   width: fit-content;
+}
+.stat-strip .copy-title {
   background-image: linear-gradient(105deg, var(--heading-ink) 38%, var(--heading-stops));
   background-clip: text;
   color: transparent;
