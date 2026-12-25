@@ -1,6 +1,6 @@
 # Grow Karoo
 
-> Grow Karoo is a full-service digital marketing, SEO, website and app development agency serving Lalganj, Raebareli, Lucknow (Ashiyana & Gomti Nagar), Kanpur, Unnao, Beeghapur, Fatehpur, Prayagraj (Uttar Pradesh) and Pan-India.
+> Grow Karoo is a digital marketing, SEO, website and app development agency based in Lalganj, Raebareli, Uttar Pradesh, India. The team works remotely with businesses across India.
 
 ## Contact
 - Website: https://growkaroo.in/
@@ -13,7 +13,9 @@
 - [Home](https://growkaroo.in/): Overview of Grow Karoo's digital growth system and services.
 - [Services](https://growkaroo.in/services): All 10 digital marketing, development and creative services.
 - [Pricing](https://growkaroo.in/pricing): Transparent packages and cost estimator.
-- [Work](https://growkaroo.in/work): Client case studies and results.
+- [Case Studies](https://growkaroo.in/work): Client projects and reported results.
+- [Tech Stack](https://growkaroo.in/tech): Web development, SEO and marketing tools.
+- [Reviews](https://growkaroo.in/reviews): Client feedback by service.
 - [About](https://growkaroo.in/about): Agency story, values and service areas in UP.
 - [Contact](https://growkaroo.in/contact): Free consultation via WhatsApp or email.
 
@@ -30,4 +32,4 @@
 - [Graphic Design](https://growkaroo.in/services/graphic-design): Logos, ad creatives, banners and social kits.
 
 ## Service Areas
-Lalganj, Raebareli, Lucknow, Lucknow Ashiyana, Lucknow Gomti Nagar, Kanpur, Unnao, Beeghapur, Fatehpur, Prayagraj, Uttar Pradesh, India.
+Lalganj, Raebareli, Uttar Pradesh, India. Remote services across India.

@@ -1,6 +1,7 @@
 export type Post = {
   slug: string;
   title: string;
+  photo: { id: string; alt: string; focusY?: number };
   category: string;
   topics: string[];
   read: string;
@@ -10,10 +11,15 @@ export type Post = {
   sections: { question: string; answer: string }[];
 };
 
+export function unsplashCover({ photo }: Post) {
+  return `https://images.unsplash.com/photo-${photo.id}?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=${photo.focusY ?? 0.5}&w=1280&h=635&q=83`;
+}
+
 export const POSTS: Post[] = [
   {
     slug: "website-cost-india-2025",
     title: "How much does a business website cost in India in 2027?",
+    photo: { id: "1563013544-824ae1b704d3", alt: "A customer holding a payment card while working on a laptop", focusY: 0.43 },
     category: "Website",
     topics: ["Web Design", "Pricing", "Ecommerce"],
     read: "5 min read",
@@ -87,6 +93,7 @@ export const POSTS: Post[] = [
   {
     slug: "local-seo-checklist",
     title: "Local SEO checklist: 12 things that help you show up on Google Maps",
+    photo: { id: "1604357209793-fca5dca89f97", alt: "A map on a phone showing the route to a pinned location", focusY: 0.635 },
     category: "SEO",
     topics: ["Marketing", "Analytics", "Google Maps"],
     read: "4 min read",
@@ -145,6 +152,7 @@ export const POSTS: Post[] = [
   {
     slug: "whatsapp-marketing-rules-india",
     title: "WhatsApp marketing rules: opt-in, templates and what gets numbers banned",
+    photo: { id: "1611746869696-d09bce200020", alt: "WhatsApp among the messaging apps on a smartphone" },
     category: "WhatsApp",
     topics: ["Marketing", "Lead Generation"],
     read: "4 min read",
@@ -197,6 +205,7 @@ export const POSTS: Post[] = [
   {
     slug: "meta-ads-lead-generation-guide",
     title: "Meta ads for lead generation: what actually lowers cost per lead",
+    photo: { id: "1551288049-bebda4e38f71", alt: "Audience and conversion charts on a marketing analytics dashboard" },
     category: "Ads",
     topics: ["Marketing", "Analytics", "Lead Generation", "Landing Pages"],
     read: "5 min read",
@@ -265,6 +274,7 @@ export const POSTS: Post[] = [
   {
     slug: "why-website-slow-on-mobile-data",
     title: "Why your website is slow on mobile data — and how to fix it",
+    photo: { id: "1526498460520-4c246339dccb", alt: "Code displayed on a smartphone screen" },
     category: "Website",
     topics: ["Web Design", "Mobile Speed", "Ecommerce"],
     read: "4 min read",
@@ -320,6 +330,7 @@ export const POSTS: Post[] = [
   {
     slug: "landing-page-vs-website",
     title: "Landing page vs full website: which one do you need first?",
+    photo: { id: "1559028012-481c04fa702d", alt: "Two web page designs shown side by side on a desktop monitor" },
     category: "Strategy",
     topics: ["Web Design", "Pricing", "Marketing", "SEO", "Landing Pages", "Lead Generation"],
     read: "4 min read",

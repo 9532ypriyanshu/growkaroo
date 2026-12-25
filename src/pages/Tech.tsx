@@ -46,7 +46,7 @@ export default function Tech() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.2, 0.7, 0.2, 1] }}
             className="hero-title mx-auto mt-7 text-[clamp(2.6rem,7vw,6.2rem)]"
           >
-            The stack we
+            The stack we{" "}
             <br />
             <span className="serif-italic font-normal text-brand-300">actually use</span>
           </motion.h1>
@@ -98,7 +98,7 @@ export default function Tech() {
               <motion.div
                 key={active}
                 variants={gridVariants}
-                initial="hidden"
+                initial={import.meta.env.SSR ? false : "hidden"}
                 animate="show"
                 exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}
                 className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"

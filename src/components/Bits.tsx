@@ -34,8 +34,8 @@ export const SectionHead = ({
   light?: boolean;
 }) => (
   <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-4xl"}>
-    <p className={`eyebrow ${light ? "text-white/70" : "text-brand-300"}`}>{eyebrow}</p>
-    <h2 className={`section-title mt-4 text-[clamp(2.1rem,5.2vw,4.3rem)] ${light ? "text-white" : "text-bone"}`}><HeadingText>{title}</HeadingText></h2>
+    <p className={`eyebrow ${light ? "text-white/70" : "text-brand-300"}`}>{eyebrow}</p>{" "}
+    <h2 className={`section-title mt-4 text-[clamp(2.1rem,5.2vw,4.3rem)] ${light ? "text-white" : "text-bone"}`}><HeadingText>{title}</HeadingText></h2>{" "}
     {sub && <p className={`mt-5 max-w-2xl text-base leading-7 ${align === "center" ? "mx-auto" : ""} ${light ? "text-white/80" : "text-ash"}`}>{sub}</p>}
   </div>
 );
@@ -121,14 +121,14 @@ export const PageHero = ({
       <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2">
         <span className="live-dot h-2 w-2 rounded-full bg-mint" />
         <span className="eyebrow text-bone">{eyebrow}</span>
-      </span>
-      <h1 className="hero-title mt-6 max-w-5xl text-[clamp(2.4rem,7vw,6.2rem)]"><HeadingText>{title}</HeadingText></h1>
-      {sub && <p className="mt-7 max-w-3xl text-base leading-8 text-ash sm:text-lg">{sub}</p>}
+      </span>{" "}
+      <h1 className="hero-title mt-6 max-w-5xl text-[clamp(2.4rem,7vw,6.2rem)]"><HeadingText>{title}</HeadingText></h1>{" "}
+      {sub && <p className="mt-7 max-w-3xl text-base leading-8 text-ash sm:text-lg">{sub}</p>}{" "}
       {chips.length > 0 && (
         <div className="mt-7 flex flex-wrap gap-2">
           {chips.map((c) => (
             <span key={c} className="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-ash">
-              {c}
+              {c}{" "}
             </span>
           ))}
         </div>
@@ -152,9 +152,9 @@ export const CtaBand = ({
         <div className="grain absolute inset-0 opacity-40" />
         <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <p className="eyebrow text-white/80">Let’s talk</p>
-            <h2 className="hero-title mt-5 text-[clamp(2.2rem,6vw,5rem)] text-white"><HeadingText>{title}</HeadingText></h2>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-white/85">{sub}</p>
+            <p className="eyebrow text-white/80">Let’s talk</p>{" "}
+            <h2 className="hero-title mt-5 text-[clamp(2.2rem,6vw,5rem)] text-white"><HeadingText>{title}</HeadingText></h2>{" "}
+            <p className="mt-6 max-w-2xl text-base leading-7 text-white/85">{sub}</p>{" "}
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <button onClick={() => openQuote()} className="btn-pill h-14 bg-ink px-7 text-sm text-bone hover:bg-black">
@@ -287,7 +287,7 @@ export const WorkCard = ({ work: w }: { work: Work }) => (
           </span>
         ))}
       </div>
-      <div className="mt-7 grid grid-cols-2 gap-3">
+      <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
         {w.results.slice(0, 2).map((r) => (
           <div key={r.l} className="rounded-2xl bg-white/[0.04] p-4">
             <p className="display text-xl font-black tracking-[-0.03em] text-bone">{r.v}</p>
@@ -343,7 +343,7 @@ export const PackageCard = ({ pkg: p, serviceSlug }: { pkg: ServicePackage; serv
         </span>
       )}
       <h3 className="display text-xl font-black tracking-[-0.03em]">{p.name}</h3>
-      <div className="mt-4 flex items-baseline gap-1.5">
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-1.5">
         <span className="display text-4xl font-black tracking-[-0.04em]">{inr(p.price)}</span>
         <span className={`text-xs font-semibold ${p.popular ? "text-white/80" : "text-dust"}`}>{p.unit === "one-time" ? "one-time" : "/month"}</span>
       </div>
@@ -369,7 +369,7 @@ export const PackageCard = ({ pkg: p, serviceSlug }: { pkg: ServicePackage; serv
 };
 
 export const StatStrip = ({ items }: { items: { v: string; l: string }[] }) => (
-  <ul className="stat-strip grid grid-cols-2 gap-3 pt-6 sm:gap-4 sm:pt-10 lg:grid-cols-3 lg:pt-12" aria-label="Grow Karoo at a glance">
+  <ul className="stat-strip grid grid-cols-3 md:grid-cols-6" aria-label="Grow Karoo at a glance">
     {items.map((s) => (
       <li key={s.l}>
         <strong className="copy-title">{s.v}</strong>

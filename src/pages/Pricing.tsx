@@ -46,7 +46,7 @@ export default function Pricing() {
                   </span>
                 )}
                 <h3 className="display text-2xl font-black tracking-[-0.035em]">{c.name}</h3>
-                <div className="mt-4 flex items-baseline gap-1.5">
+                <div className="mt-4 flex items-baseline gap-1.5 lg:max-[1060px]:gap-0.5">
                   <span className="display text-4xl font-black tracking-[-0.045em] sm:text-5xl">{inr(c.price)}</span>
                   <span className={`text-xs font-semibold ${c.popular ? "text-white/80" : "text-dust"}`}>/month</span>
                 </div>

@@ -4,6 +4,7 @@ import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { SectionHead, ServiceCard, CtaBand } from "../components/Bits";
 import { ServiceFinder } from "../components/ServiceFinder";
+import { MARKETING_AREAS } from "../data/marketingAreas";
 import { SERVICES, SERVICE_CATEGORIES } from "../data/services";
 import { inr, wa } from "../lib/format";
 
@@ -65,6 +66,16 @@ export default function Services() {
             </Reveal>
           ))}
         </div>
+        <nav id="locations" aria-labelledby="locations-title" className="mt-12 border-t border-white/10 pt-10">
+          <h2 id="locations-title" className="display">Digital marketing by location</h2>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {MARKETING_AREAS.map((area) => (
+              <Link key={area.path} to={area.path} className="btn-pill min-h-11 border border-white/15 px-4 text-sm text-bone hover:border-brand hover:bg-brand/10">
+                {area.name} <Icon name="arrow-up-right" className="h-4 w-4 text-brand-300" />
+              </Link>
+            ))}
+          </div>
+        </nav>
       </section>
 
       {/* Quick comparison table */}

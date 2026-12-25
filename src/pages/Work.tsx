@@ -141,7 +141,7 @@ export default function Work() {
               transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="font-cond-heavy text-[clamp(2.9rem,8vw,7rem)] font-black uppercase leading-[0.9] tracking-[-0.01em] text-bone"
             >
-              Case studies,
+              Case studies,{" "}
               <br />
               <span className="serif-italic font-normal lowercase tracking-normal text-brand-300">not slogans</span>
             </motion.h1>

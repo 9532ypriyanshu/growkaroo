@@ -1,9 +1,7 @@
 import { Link, useParams } from "react-router-dom";
-import { BlogCard } from "../components/BlogCard";
+import { BlogCard, BlogCover } from "../components/BlogCard";
 import { CtaBand, HeadingText } from "../components/Bits";
 import { POSTS, getPost } from "../data/posts";
-import { BRAND } from "../data/site";
-import { Seo } from "../components/Seo";
 import NotFound from "./NotFound";
 
 export default function BlogPost() {
@@ -12,32 +10,9 @@ export default function BlogPost() {
   if (!p) return <NotFound />;
 
   const others = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
-  const cover = `/blog/${p.slug}.webp`;
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: p.title,
-    description: p.excerpt,
-    image: `${BRAND.site}${cover}`,
-    author: { "@type": "Organization", name: BRAND.name },
-    publisher: {
-      "@type": "Organization",
-      name: BRAND.name,
-      logo: { "@type": "ImageObject", url: `${BRAND.site}/grow.png` },
-    },
-    mainEntityOfPage: `${BRAND.site}/blog/${p.slug}`,
-  };
 
   return (
     <>
-      <Seo
-        title={`${p.title} | ${BRAND.name} Blog`}
-        description={p.excerpt}
-        keywords={`${p.category}, ${p.title}, Grow Karoo blog, digital marketing UP, Lucknow, Raebareli, Kanpur, Prayagraj`}
-        type="article"
-        image={`${BRAND.site}${cover}`}
-        jsonLd={articleJsonLd}
-      />
       <section className="blog-post-head">
         <div className="blog-post-intro">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ash">
@@ -55,7 +30,7 @@ export default function BlogPost() {
             <span>{p.date}</span>
           </div>
         </div>
-        <img src={cover} width="1024" height="508" alt="" />
+        <BlogCover post={p} eager />
       </section>
 
       <article className="blog-reader">

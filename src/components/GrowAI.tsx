@@ -120,7 +120,7 @@ export const GrowAI = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open GrowAI chat"
-          className="growai-launcher group fixed bottom-20 right-4 z-40 flex items-center gap-2.5 rounded-full border border-brand-300/40 bg-ink/90 py-2 pl-2 pr-4 shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand sm:bottom-[104px] sm:right-6 sm:py-2.5 sm:pl-2.5 sm:pr-5"
+          className="growai-launcher group fixed bottom-[72px] right-2.5 z-40 flex items-center gap-2.5 rounded-full border border-brand-300/40 bg-ink/90 p-[3px] shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand min-[420px]:pr-3 sm:py-2.5 sm:pl-2.5 sm:pr-5 lg:bottom-[104px] lg:right-6"
         >
           <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white sm:h-11 sm:w-11" style={{ background: "linear-gradient(140deg,#2f8bff,#0961d8)" }}>
             <Icon name="sparkles" className="h-5 w-5" />

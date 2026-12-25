@@ -51,7 +51,7 @@ export const Footer = () => {
               <p className="flex items-start gap-2.5 text-ash">
                 <Icon name="map-pin" className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
                 <span>
-                  {LOCATION.base}
+                  {LOCATION.base}{" "}
                   <span className="block text-xs text-dust">Serving {LOCATION.areas.slice(1).join(" · ")}</span>
                 </span>
               </p>
@@ -135,7 +135,8 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 py-7 text-xs font-semibold text-dust sm:flex-row sm:items-center sm:justify-between">
+        {/* Let the last row scroll clear of the fixed contact controls. */}
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-7 pb-38 text-xs font-semibold text-dust sm:flex-row sm:items-center sm:justify-between sm:pr-14 sm:pb-46">
           <p>© {new Date().getFullYear()} Grow Karoo. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy" className="hover:text-ash">Privacy</Link>

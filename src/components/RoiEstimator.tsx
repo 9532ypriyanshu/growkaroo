@@ -34,16 +34,16 @@ export const RoiEstimator = () => {
         <Slider label="Average order value" value={aov} min={500} max={100000} step={500} display={inr(aov)} onChange={setAov} />
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:max-xl:grid-cols-2">
         {[
           ["Leads / mo", String(leads), "text-brand-300"],
           ["Customers", String(customers), "text-mint"],
           ["Revenue", inrShort(revenue), "text-bone"],
           ["Return", `${roas}x`, "text-amber-300"],
         ].map(([l, v, c]) => (
-          <div key={l} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+          <div key={l} className="@container rounded-2xl border border-white/10 bg-white/[0.04] p-4">
             <p className="font-mono text-[10px] uppercase tracking-wider text-dust">{l}</p>
-            <p className={`display mt-1.5 text-2xl font-black tracking-[-0.04em] ${c}`}>{v}</p>
+            <p className={`display mt-1.5 text-2xl font-black tracking-[-0.04em] ${c} ${v.length > 5 ? "text-[min(1.5rem,21cqw)]" : ""}`}>{v}</p>
           </div>
         ))}
       </div>

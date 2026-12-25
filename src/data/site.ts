@@ -14,24 +14,15 @@ export const BRAND = {
   foundedNote: "Remote-first · serving businesses across India",
 };
 
-/** Location data taken from the Grow Karoo index file (meta description + schema areaServed). */
+// The base published on About, Contact and FAQ is distinct from remote coverage.
+const locality = "Lalganj, Raebareli";
+const region = "Uttar Pradesh";
 export const LOCATION = {
-  base: "Lalganj, Raebareli, Uttar Pradesh, India",
-  short: "Lalganj, Raebareli (UP)",
-  areas: [
-    "Lalganj, Raebareli",
-    "Raebareli (UP)",
-    "Lucknow",
-    "Lucknow — Ashiyana",
-    "Lucknow — Gomti Nagar",
-    "Kanpur",
-    "Unnao",
-    "Beeghapur",
-    "Fatehpur",
-    "Prayagraj",
-    "Uttar Pradesh",
-    "Pan-India (remote)",
-  ],
+  locality,
+  region,
+  base: `${locality}, ${region}, India`,
+  short: `${locality} (UP)`,
+  areas: [locality, region, "Pan-India (remote)"],
   note: "We work remotely and serve clients across India. Meetings, approvals and reporting happen on WhatsApp, phone or Google Meet — your city is never a limitation.",
 };
 

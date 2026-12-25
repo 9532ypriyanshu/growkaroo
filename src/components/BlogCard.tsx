@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { Post } from "../data/posts";
+import { unsplashCover, type Post } from "../data/posts";
 import { HeadingText } from "./Bits";
 import { Icon } from "./Icon";
 import "../pages/Blog.css";
@@ -9,9 +10,24 @@ export function BlogHeading({ preview = false }: { preview?: boolean }) {
   return (
     <div className="blog-heading">
       <span className="blog-label">Blog</span>
-      <Title>Tips, tricks &amp;<br /><span className="heading-accent">honest advice.</span></Title>
+      <Title>Tips, tricks &amp; <br /><span className="heading-accent">honest advice.</span></Title>
       <p>Practical guides for Indian businesses on building a website, getting found online and turning enquiries into sales.</p>
     </div>
+  );
+}
+
+// Prefer the optimized local copy; fall back once to the same Unsplash photo.
+export function BlogCover({ post, eager = false }: { post: Post; eager?: boolean }) {
+  const [failedPhoto, setFailedPhoto] = useState<string>();
+  const useOriginal = failedPhoto === post.photo.id;
+  return (
+    <img
+      src={useOriginal ? unsplashCover(post) : `${import.meta.env.BASE_URL}blog/${post.slug}.webp?v=${post.photo.id}`}
+      alt={post.photo.alt}
+      width="1280" height="635"
+      loading={eager ? "eager" : "lazy"}
+      onError={useOriginal ? undefined : () => setFailedPhoto(post.photo.id)}
+    />
   );
 }
 
@@ -24,7 +40,7 @@ export function BlogCard({ post, featured = false, heading: Heading = "h3" }: {
   return (
     <Link className={`blog-card${featured ? " blog-feature" : ""}`} to={`/blog/${post.slug}`} aria-label={post.title}>
       <div className="blog-art" aria-hidden="true">
-        <img src={`/blog/${post.slug}.webp`} alt="" width="1024" height="508" loading={featured ? "eager" : "lazy"} />
+        <BlogCover post={post} eager={featured} />
         {featured && category}
       </div>
       <div className="blog-card-text">

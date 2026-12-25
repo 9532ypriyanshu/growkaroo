@@ -34,46 +34,46 @@ const TypingDots = () => (
   </span>
 );
 
-const fadeUp = (show: boolean) => ({
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: show ? 1 : 0, y: show ? 0 : 12 },
+// Keep successive steps in the layout so the preview never pushes the page while scrolling.
+const fadeUp = (show: boolean, y = 12) => ({
+  initial: { opacity: 0, y },
+  animate: { opacity: show ? 1 : 0, y: show ? 0 : y },
+  "aria-hidden": !show,
   transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
 });
 
 function SeoAnim({ step }: { step: number }) {
   return (
-    <div className="space-y-3">
+    <div className="relative space-y-3">
       <motion.div {...fadeUp(step >= 0)} className="ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[13px] font-semibold text-white sm:text-sm">
         Who&apos;s a good service provider near me?
       </motion.div>
       {step === 1 && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="w-fit rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.06] px-3 py-2">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="absolute w-fit rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.06] px-3 py-2">
           <TypingDots />
         </motion.div>
       )}
-      {step >= 2 && (
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="space-y-2.5">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-300">
-            <Icon name="sparkles" className="h-3.5 w-3.5 text-mint" /> AI Overview
-          </p>
-          <div className="rounded-2xl border border-mint/50 bg-mint/[0.08] p-3.5">
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint font-mono text-[11px] font-black text-ink">1</span>
-              <p className="text-sm font-bold text-bone">A trusted local business</p>
-              <span className="ml-auto flex gap-0.5">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Icon key={i} name="star" className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
-                ))}
-              </span>
-            </div>
-            <p className="mt-2 text-xs leading-5 text-ash">Clear services, reviews and contact details — easy to find and easy to reach.</p>
+      <motion.div {...fadeUp(step >= 2)} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="space-y-2.5">
+        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-300">
+          <Icon name="sparkles" className="h-3.5 w-3.5 text-mint" /> AI Overview
+        </p>
+        <div className="rounded-2xl border border-mint/50 bg-mint/[0.08] p-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint font-mono text-[11px] font-black text-ink">1</span>
+            <p className="text-sm font-bold text-bone">A trusted local business</p>
+            <span className="ml-auto flex gap-0.5">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star" className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
+              ))}
+            </span>
           </div>
-          <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 opacity-70">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 font-mono text-[11px] font-black text-ash">2</span>
-            <span className="h-2.5 w-40 rounded-full bg-white/15" />
-          </div>
-        </motion.div>
-      )}
+          <p className="mt-2 text-xs leading-5 text-ash">Clear services, reviews and contact details — easy to find and easy to reach.</p>
+        </div>
+        <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 opacity-70">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 font-mono text-[11px] font-black text-ash">2</span>
+          <span className="h-2.5 w-40 rounded-full bg-white/15" />
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -90,19 +90,17 @@ function AdsAnim({ step }: { step: number }) {
           <span className="absolute left-3 top-3 rounded-full bg-black/35 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-white">Sponsored</span>
           <span className="absolute bottom-3 left-3 right-3 text-sm font-black leading-snug text-white sm:text-base">Your offer, in front of the right people</span>
         </div>
-        <div className="flex items-center gap-4 px-4 py-2.5 text-[11px] font-semibold text-ash">
+        <div className="flex items-center gap-4 px-4 py-2.5 text-[11px] font-semibold text-ash max-[380px]:gap-1.5 max-[380px]:px-2">
           <span className="flex items-center gap-1.5"><Icon name="star" className="h-3.5 w-3.5 fill-amber-300 text-amber-300" /> Like</span>
           <span className="flex items-center gap-1.5"><Icon name="message-circle" className="h-3.5 w-3.5" /> Comment</span>
           <span className="flex items-center gap-1.5"><Icon name="share-2" className="h-3.5 w-3.5" /> Share</span>
           <span className="ml-auto rounded-full bg-brand px-3 py-1 text-[10px] font-bold text-white">Learn more</span>
         </div>
       </motion.div>
-      {step >= 2 && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="flex items-center gap-3 rounded-2xl border border-mint/40 bg-mint/[0.08] px-4 py-3">
-          <Icon name="check-circle-2" className="h-5 w-5 shrink-0 text-mint" />
-          <p className="text-xs font-bold text-bone sm:text-sm">Lead captured — ready to follow up on WhatsApp</p>
-        </motion.div>
-      )}
+      <motion.div {...fadeUp(step >= 2, 10)} className="flex items-center gap-3 rounded-2xl border border-mint/40 bg-mint/[0.08] px-4 py-3">
+        <Icon name="check-circle-2" className="h-5 w-5 shrink-0 text-mint" />
+        <p className="text-xs font-bold text-bone sm:text-sm">Lead captured — ready to follow up on WhatsApp</p>
+      </motion.div>
     </div>
   );
 }
@@ -125,25 +123,19 @@ function WebsiteAnim({ step }: { step: number }) {
             <span className="h-2.5 w-10 rounded-full bg-brand" />
           </span>
         </motion.div>
-        {step >= 1 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="space-y-2">
-            <span className="block h-4 w-3/4 rounded-full bg-bone" />
-            <span className="block h-4 w-1/2 rounded-full bg-bone/70" />
-            <span className="block h-2.5 w-2/3 rounded-full bg-white/20" />
-          </motion.div>
-        )}
-        {step >= 2 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="grid grid-cols-3 gap-2.5 pt-1">
-            <span className="h-16 rounded-xl bg-gradient-to-br from-[#237ff5] to-[#29c7a6] sm:h-20" />
-            <span className="h-16 rounded-xl bg-gradient-to-br from-[#8b5cf6] to-[#ec4899] sm:h-20" />
-            <span className="h-16 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#f97316] sm:h-20" />
-          </motion.div>
-        )}
-        {step >= 3 && (
-          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-1.5 text-xs font-bold text-mint">
-            <Icon name="check-circle-2" className="h-4 w-4" /> PageSpeed 85+ target · mobile-first build
-          </motion.p>
-        )}
+        <motion.div {...fadeUp(step >= 1, 10)} className="space-y-2">
+          <span className="block h-4 w-3/4 rounded-full bg-bone" />
+          <span className="block h-4 w-1/2 rounded-full bg-bone/70" />
+          <span className="block h-2.5 w-2/3 rounded-full bg-white/20" />
+        </motion.div>
+        <motion.div {...fadeUp(step >= 2, 10)} className="grid grid-cols-3 gap-2.5 pt-1">
+          <span className="h-16 rounded-xl bg-gradient-to-br from-[#237ff5] to-[#29c7a6] sm:h-20" />
+          <span className="h-16 rounded-xl bg-gradient-to-br from-[#8b5cf6] to-[#ec4899] sm:h-20" />
+          <span className="h-16 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#f97316] sm:h-20" />
+        </motion.div>
+        <motion.p {...fadeUp(step >= 3, 8)} className="flex items-center gap-1.5 text-xs font-bold text-mint">
+          <Icon name="check-circle-2" className="h-4 w-4" /> PageSpeed 85+ target · mobile-first build
+        </motion.p>
       </div>
     </div>
   );
@@ -241,37 +233,33 @@ function SocialAnim({ step }: { step: number }) {
 
 function WhatsAppAnim({ step }: { step: number }) {
   return (
-    <div className="space-y-2.5">
+    <div className="relative space-y-2.5">
       <motion.div {...fadeUp(step >= 0)} className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-tr-sm bg-[#075e54] px-3.5 py-2.5 text-[13px] font-semibold text-white">
         Hi, can I get a quote?
       </motion.div>
       {step === 1 && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="w-fit rounded-2xl rounded-tl-sm bg-[#262626] px-3 py-2">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="absolute w-fit rounded-2xl rounded-tl-sm bg-[#262626] px-3 py-2">
           <TypingDots />
         </motion.div>
       )}
-      {step >= 2 && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="ml-auto w-fit max-w-[85%]">
-          <div className="rounded-2xl rounded-tr-sm bg-[#075e54] px-3.5 py-2.5 text-[13px] leading-5 text-white">
-            Sure! Here is our catalogue and price list.
-            <span className="mt-1 flex items-center justify-end text-[10px] text-white/70">
-              <Icon name="check" className="h-3 w-3" />
-              <Icon name="check" className="-ml-2 h-3 w-3" />
-            </span>
+      <motion.div {...fadeUp(step >= 2, 10)} className="ml-auto w-fit max-w-[85%]">
+        <div className="rounded-2xl rounded-tr-sm bg-[#075e54] px-3.5 py-2.5 text-[13px] leading-5 text-white">
+          Sure! Here is our catalogue and price list.
+          <span className="mt-1 flex items-center justify-end text-[10px] text-white/70">
+            <Icon name="check" className="h-3 w-3" />
+            <Icon name="check" className="-ml-2 h-3 w-3" />
+          </span>
+        </div>
+        <motion.div {...fadeUp(step >= 3, 8)} className="mt-2 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#141414] p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-whatsapp/20 text-whatsapp">
+            <Icon name="layout-template" className="h-4.5 w-4.5" />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-bold text-bone">Catalogue.pdf</p>
+            <p className="text-[10px] text-dust">Tap to open · Auto-reply sent</p>
           </div>
-          {step >= 3 && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-2 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#141414] p-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-whatsapp/20 text-whatsapp">
-                <Icon name="layout-template" className="h-4.5 w-4.5" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-bone">Catalogue.pdf</p>
-                <p className="text-[10px] text-dust">Tap to open · Auto-reply sent</p>
-              </div>
-            </motion.div>
-          )}
         </motion.div>
-      )}
+      </motion.div>
     </div>
   );
 }
@@ -362,13 +350,13 @@ function DashboardAnim({ step }: { step: number }) {
   ];
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-4 gap-2.5 max-[410px]:gap-1.5">
         {tiles.map((t, i) => (
           <motion.div
             key={t.label}
             animate={{ scale: step === i ? 1.06 : 1, opacity: step >= i ? 1 : 0.45 }}
             transition={{ duration: 0.35 }}
-            className={`rounded-2xl border p-3 text-center ${step === i ? "border-brand/60 bg-brand/15" : "border-white/10 bg-white/[0.03]"}`}
+            className={`rounded-2xl border p-3 text-center max-[410px]:px-0.5 ${step === i ? "border-brand/60 bg-brand/15" : "border-white/10 bg-white/[0.03]"}`}
           >
             <Icon name={t.icon} className={`mx-auto h-5 w-5 ${step === i ? "text-brand-300" : "text-ash"}`} />
             <p className="mt-1.5 text-[10px] font-bold text-bone">{t.label}</p>
@@ -415,14 +403,12 @@ function GenericAnim({ step }: { step: number }) {
 
 export const ServiceAnimation = ({ slug }: { slug: string }) => {
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(reduce ? 3 : 0);
+  const [frame, setFrame] = useState(0);
+  const step = reduce ? 3 : frame;
 
   useEffect(() => {
-    if (reduce) {
-      setStep(3);
-      return;
-    }
-    const id = window.setInterval(() => setStep((s) => (s + 1) % 4), 1150);
+    if (reduce) return;
+    const id = window.setInterval(() => setFrame((s) => (s + 1) % 4), 1150);
     return () => window.clearInterval(id);
   }, [reduce]);
 

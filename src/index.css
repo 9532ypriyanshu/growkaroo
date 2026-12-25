@@ -1,62 +1,9 @@
 @import "./growkaroo.css";
 @import "./pages/Home.css";
 @import "./scroll.css";
-
-/* Serve the site's variable fonts locally, including Archivo's width axis. */
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url("/fonts/archivo.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Archivo";
-  font-style: italic;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url("/fonts/archivo-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-  src: url("/fonts/instrumentserif-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/instrumentserif.woff2") format("woff2");
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/jetbrainsmono.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Manrope";
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/manrope.woff2") format("woff2");
-}
+@import "./assets/fonts/local.css";
 
 /* Wide geometric capitals for titles; a narrower cut for compact headings. */
-@font-face {
-  font-family: "Karoo Orbit";
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 76% 100%;
-  font-display: swap;
-  src: url("/fonts/karoo-orbit.woff2") format("woff2");
-}
 :root {
   --heading-ink: #fff;
   --heading-stops: var(--color-brand), #51b7f8, var(--color-mint);
@@ -171,3 +118,4 @@ main :is(h1, h2) + p:not(.studio-description, .font-mono) {
 }
 main p.eyebrow, [role="dialog"] p.eyebrow { color: var(--color-bone); }
 .card-bone p.eyebrow { color: var(--color-ink); }
+main:has(#book-call, .reviews-marquee) { word-spacing: .05em; }

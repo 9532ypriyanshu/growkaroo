@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Host: growkaroo.in
 Sitemap: https://growkaroo.in/sitemap.xml

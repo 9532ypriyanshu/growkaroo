@@ -7,6 +7,8 @@ import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
+import CityMarketing from "./pages/CityMarketing";
+import { MARKETING_AREAS } from "./data/marketingAreas";
 import Work from "./pages/Work";
 import WorkDetail from "./pages/WorkDetail";
 import Pricing from "./pages/Pricing";
@@ -22,8 +24,12 @@ import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
+  return <BrowserRouter><Site /></BrowserRouter>;
+}
+
+export function Site() {
   const reduceMotion = useReducedMotion();
-  const [loading, setLoading] = useState(!reduceMotion);
+  const [loading, setLoading] = useState(!import.meta.env.SSR && !reduceMotion);
 
   useEffect(() => {
     if (!loading) return;
@@ -36,7 +42,7 @@ export default function App() {
   }, [loading]);
 
   return (
-    <BrowserRouter>
+    <>
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
       <QuoteProvider>
         <Layout>
@@ -44,6 +50,9 @@ export default function App() {
             <Route path="/" element={<Home loading={loading} />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
+            {MARKETING_AREAS.map((area) => (
+              <Route key={area.path} path={area.path} element={<CityMarketing area={area} />} />
+            ))}
             <Route path="/work" element={<Work />} />
             <Route path="/work/:slug" element={<WorkDetail />} />
             <Route path="/pricing" element={<Pricing />} />
@@ -61,6 +70,6 @@ export default function App() {
           </Routes>
         </Layout>
       </QuoteProvider>
-    </BrowserRouter>
+    </>
   );
 }

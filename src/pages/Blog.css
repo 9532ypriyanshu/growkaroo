@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url("/fonts/dmsans.woff2") format("woff2");
-}
-
 /* The blog's editorial masthead and topic index. */
 .blog-index, .blog-preview, .blog-post-head {
   background:
@@ -107,9 +99,9 @@
   border-radius: clamp(15px, 1.25vw, 23px);
   box-shadow: 0 0 0 1px #ffffff0e;
 }
-.blog-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .65s cubic-bezier(.2,.7,.3,1); }
+.blog-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.3,1); }
 .blog-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 72% 65% at 0 0, #ffffff0b, transparent); }
-.blog-art .blog-category { position: absolute; top: 8%; font-size: clamp(8px, .46vw, 10px); z-index: 1; }
+.blog-art .blog-category { position: absolute; top: 8%; font-size: clamp(8px, .46vw, 10px); z-index: 1; background: rgb(5 5 5 / .88); }
 .blog-card-text { flex: 1; display: flex; flex-direction: column; padding: clamp(14px, 1.25vw, 24px); padding-top: clamp(20px, 1.55vw, 28px); }
 .blog-card-meta, .blog-card-link { display: flex; align-items: center; gap: 1.3em; color: var(--color-ash); font-size: .81rem; font-weight: 600; }
 .blog-card-meta .eyebrow { font: 750 clamp(11px, .75vw, 14px)/1.2 var(--font-sans); letter-spacing: .16em; }
@@ -131,7 +123,6 @@
 .blog-feature .blog-card-title { font-size: clamp(1.23rem, 1.82vw, 1.8rem); }
 .blog-feature .blog-card-link span:first-child { color: white; background: var(--color-brand); padding: .94em 1.55em; border-radius: 99px; transition: background-color .2s; }
 .blog-feature:hover .blog-card-link span:first-child { background: var(--color-brand-600); }
-.blog-feature .blog-art img { top: auto; bottom: 0; height: 91%; object-position: center; }
 .blog-preview { padding: clamp(76px, 7vw, 120px) 0; }
 .blog-preview .blog-heading h2 { font-size: clamp(2.8rem, 5.3vw, 4.5rem); }
 @media (min-width: 701px) {
@@ -164,7 +155,6 @@
   .blog-results { max-width: 760px; }
   .blog-feature .blog-art { aspect-ratio: 1.85; }
   .blog-feature .blog-art .blog-category { display: none; }
-  .blog-feature .blog-art img { height: 100%; }
 }
 @media (max-width: 700px) {
   .blog-index { padding-top: 112px; }
@@ -197,7 +187,7 @@
   padding: clamp(128px, 9vw, 170px) max(6vw, calc((100% - 1280px) / 2)) clamp(48px, 5vw, 84px);
   border-bottom: 1px solid #ffffff1a;
 }
-.blog-post-head img { width: 100%; mix-blend-mode: screen; mask-image: linear-gradient(black 90%, transparent); }
+.blog-post-head img { width: 100%; height: auto; border-radius: clamp(15px, 1.25vw, 23px); }
 .blog-post-intro h1 {
   margin: 25px 0 20px;
   font-size: clamp(1.6rem, 3vw, 2.9rem);
@@ -234,29 +224,4 @@
   .blog-reader .prose-gk table { min-width: 0; line-height: 1.5; }
   .blog-reader .prose-gk td { padding: .78rem .5rem; font-size: clamp(.76rem, 3.4vw, .9rem); }
   .blog-reader .prose-gk th { padding: .78rem .5rem; font-size: clamp(.6rem, 2.5vw, .68rem); letter-spacing: .03em; }
-}
-
-/* A compact blog-only dock keeps the original contact buttons off the text. */
-@media (min-width: 1024px) {
-  main:has(.blog-index, .blog-post-head) ~ :is(a.fixed, .growai-launcher) {
-    right: auto;
-    bottom: 20px;
-    height: 58px;
-    padding: 6px;
-    background-color: #0b0b0bee;
-  }
-  main:has(.blog-index, .blog-post-head) ~ .growai-launcher { left: 20px; width: 136px; justify-content: space-between; flex-direction: row-reverse; padding-left: 15px; }
-  main:has(.blog-index, .blog-post-head) ~ .growai-launcher > span:last-child > span:last-child { display: none; }
-  main:has(.blog-index, .blog-post-head) ~ a.fixed { left: 162px; }
-  main:has(.blog-index, .blog-post-head) ~ a.fixed > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  main:has(.blog-index, .blog-post-head) ~ [aria-label="GrowAI chat"] { left: 20px; right: auto; }
-  main:has(.blog-post-head) ~ :is(a.fixed, .growai-launcher) { left: 12px; padding: 4px; width: 54px; height: 54px; }
-  main:has(.blog-post-head) ~ button.growai-launcher { bottom: 84px; }
-  main:has(.blog-post-head) ~ .growai-launcher > span:last-child { display: none; }
-}
-@media (max-width: 1023px) {
-  main:has(.blog-index, .blog-post-head) ~ .mobile-contact-bar:has(~ .growai-launcher) { padding-right: 68px; }
-  main:has(.blog-index, .blog-post-head) ~ .growai-launcher { right: 10px; bottom: 10px; padding: 3px; height: 48px; width: 48px; }
-  main:has(.blog-index, .blog-post-head) ~ .growai-launcher > span:first-child { width: 40px; height: 40px; }
-  main:has(.blog-index, .blog-post-head) ~ .growai-launcher > span:last-child { display: none; }
 }

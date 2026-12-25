@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useMemo, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useMemo, useRef, type CSSProperties } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { BlogCard, BlogHeading } from "../components/BlogCard";
@@ -60,12 +60,13 @@ function IntroWord({ index, progress }: { index: number; progress: MotionValue<n
 
 export default function Home({ loading }: { loading: boolean }) {
   const { openQuote } = useQuote();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() || import.meta.env.SSR;
   const lensMap = useMemo(() => reduceMotion ? undefined : makeLensMap(), [reduceMotion]);
   const hero = useRef<HTMLElement>(null);
   const intro = useRef<HTMLDivElement>(null);
+  const steps = useRef<HTMLOListElement>(null);
+  const stepsVisible = useInView(steps, { margin: "0px 0px -40px 0px" });
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
-  const clipPath = useTransform(scrollYProgress, (p) => `inset(0 ${p * 6.25}% round ${p * 2.4}vw)`);
   const backdropY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
   const copyY = useTransform(scrollYProgress, [0, 0.3, 1], ["0%", "0%", "-11%"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.18, 0.32, 0.6, 0.76], [1, 0.92, 0.79, 0.45, 0]);
@@ -85,12 +86,12 @@ export default function Home({ loading }: { loading: boolean }) {
             </filter>
           </svg>
         )}
-        <motion.div className="studio-screen" style={reduceMotion ? undefined : { clipPath }}>
+        <div className="studio-screen">
           <motion.div className="absolute inset-0" style={reduceMotion ? undefined : { y: backdropY }}>
             <HeroCanvas />
             <div className="grid-lines absolute inset-0 opacity-25" />
           </motion.div>
-        </motion.div>
+        </div>
         <motion.div className="studio-copy" style={reduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}>
           <span className="studio-label inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2">
             <span className="live-dot h-2 w-2 shrink-0 rounded-full bg-mint" />
@@ -120,12 +121,12 @@ export default function Home({ loading }: { loading: boolean }) {
             <li><Icon name="file-text" className="h-4 w-4 text-brand-300" /> Written scope before work starts</li>
           </ul>
           <p className="studio-locations font-mono uppercase text-dust">
-            <Icon name="map-pin" className="mr-2 inline h-3.5 w-3.5 text-brand-300" />{LOCATION.areas.join(" · ")}
+            <Icon name="map-pin" className="mr-2 inline h-3.5 w-3.5 text-brand-300" />Lucknow · {LOCATION.areas.slice(1).join(" · ")}
           </p>
         </motion.div>
       </section>
 
-      <section id="home-stats" className="mx-auto max-w-[1400px] px-4 pb-8 sm:px-8">
+      <section id="home-stats" className="mx-auto max-w-[1400px] px-4 pt-6 pb-8 sm:px-8 sm:pt-10 lg:pt-12">
         <Reveal><StatStrip items={STATS} /></Reveal>
       </section>
 
@@ -217,7 +218,7 @@ export default function Home({ loading }: { loading: boolean }) {
       </section>
 
       {/* ---------------- PROCESS ---------------- */}
-      <section className="border-y border-white/10 bg-coal py-20 sm:py-28">
+      <section className="work-process relative isolate border-y border-white/10 bg-black py-20 sm:py-28" data-playing={stepsVisible || import.meta.env.SSR}>
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
           <Reveal>
             <SectionHead
@@ -230,18 +231,19 @@ export default function Home({ loading }: { loading: boolean }) {
               sub="You always know what is being worked on, what is needed from you and what happens next."
             />
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <ol ref={steps} className="process-steps mt-12 sm:mt-16" aria-label="How we work">
             {PROCESS.map((p, i) => (
-              <Reveal key={p.n} delay={i * 0.07}>
-                <article className="card-xl flex h-full flex-col p-7 sm:p-8">
-                  <span className="grid h-13 w-13 place-items-center rounded-full bg-brand font-mono text-sm font-bold text-white">{p.n}</span>
-                  <h3 className="display mt-6 text-2xl font-black tracking-[-0.03em] text-bone">{p.t}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-ash">{p.d}</p>
-                  <p className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs font-bold leading-5 text-brand-300">{p.o}</p>
-                </article>
-              </Reveal>
+              <li key={p.n} style={{ "--step": i } as CSSProperties}>
+                <div className="flex items-center">
+                  <span className="rounded-full border border-brand-300/75 bg-brand/10 px-4 py-1.5 font-mono text-xs font-medium tracking-wider text-bone uppercase">Step {p.n}</span>
+                  {i < PROCESS.length - 1 && <span className="process-connector" aria-hidden="true"><i /></span>}
+                </div>
+                <h3 className="mt-5">{p.t}</h3>
+                <p className="mt-3 flex-1 text-sm leading-7 text-ash xl:text-base">{p.d}</p>
+                <p className="mt-5 text-[13px] leading-5 font-semibold text-brand-300">{p.o}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -268,7 +270,7 @@ export default function Home({ loading }: { loading: boolean }) {
                   </span>
                 )}
                 <h3 className="display text-2xl font-black tracking-[-0.035em]">{c.name}</h3>
-                <div className="mt-4 flex items-baseline gap-1.5">
+                <div className="mt-4 flex items-baseline gap-1.5 lg:max-[1060px]:gap-0.5">
                   <span className="display text-4xl font-black tracking-[-0.045em] sm:text-5xl">{inr(c.price)}</span>
                   <span className={`text-xs font-semibold ${c.popular ? "text-white/80" : "text-dust"}`}>/month</span>
                 </div>

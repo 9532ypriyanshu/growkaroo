@@ -3,8 +3,6 @@ import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { ContentImage, CtaBand, HeadingText, SectionHead, WorkCard } from "../components/Bits";
 import { WORK, getWork } from "../data/work";
-import { BRAND } from "../data/site";
-import { Seo } from "../components/Seo";
 import NotFound from "./NotFound";
 
 export default function WorkDetail() {
@@ -13,28 +11,12 @@ export default function WorkDetail() {
   if (!w) return <NotFound />;
 
   const others = WORK.filter((x) => x.slug !== w.slug).slice(0, 3);
-  const workJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: `${w.client} — Case Study`,
-    description: w.summary,
-    image: w.image,
-    url: `${BRAND.site}/work/${w.slug}`,
-    creator: { "@type": "Organization", name: BRAND.name, url: BRAND.site },
-  };
 
   return (
     <>
-      <Seo
-        title={`${w.client} Case Study (${w.industry}) — ${BRAND.name}`}
-        description={w.summary}
-        keywords={`${w.client}, ${w.industry}, ${w.services.join(", ")}, Grow Karoo`}
-        image={w.image}
-        jsonLd={workJsonLd}
-      />
       <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-14 sm:pt-40 sm:pb-20">
         <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8">
-          <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-dust">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-dust">
             <Link to="/" className="hover:text-bone">Home</Link>
             <span>/</span>
             <Link to="/work" className="hover:text-bone">Work</Link>
@@ -71,8 +53,8 @@ export default function WorkDetail() {
             <p className="mt-4 text-lg leading-8 text-bone">{w.challenge}</p>
             <div className="mt-8 grid grid-cols-2 gap-3">
               {w.results.map((r) => (
-                <div key={r.l} className="rounded-[1.75rem] border border-white/10 bg-coal p-5">
-                  <p className="display text-2xl font-black tracking-[-0.04em] text-bone">{r.v}</p>
+                <div key={r.l} className="rounded-[1.75rem] border border-white/10 bg-coal p-5 max-[400px]:px-3">
+                  <p className="display text-2xl font-black tracking-[-0.04em] text-bone max-[365px]:text-xl">{r.v}</p>
                   <p className="mt-1.5 text-xs font-semibold leading-5 text-ash">{r.l}</p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-dust">{r.note}</p>
                 </div>

@@ -1,15 +1,9 @@
 import { Link } from "react-router-dom";
 import { Icon } from "../components/Icon";
-import { Seo } from "../components/Seo";
 
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-[1400px] flex-col items-start justify-center px-4 py-32 sm:px-8">
-      <Seo
-        title="Page Not Found — Grow Karoo"
-        description="The page you were looking for could not be found."
-        robots="noindex, follow"
-      />
       <p className="eyebrow text-brand-300">Error 404</p>
       <h1 className="hero-title mt-5">Page <span className="heading-accent">not found.</span></h1>
       <p className="mt-6 max-w-xl text-base leading-7 text-ash">
