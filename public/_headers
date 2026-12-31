@@ -4,6 +4,9 @@
 /grow.png
   Cache-Control: public, max-age=2592000
 
+/team.jpg
+  Cache-Control: public, max-age=2592000
+
 /favicon.ico
   Cache-Control: public, max-age=2592000
 

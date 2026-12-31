@@ -17,14 +17,20 @@ const home = `${BRAND.site}/`;
 const business = { "@id": `${home}#business` };
 const website = { "@id": `${home}#website` };
 const logo = BRAND.site + BRAND.logoMark;
-const areaServed = { "@type": "Country", name: "India" };
+const areaServed = [
+  ...MARKETING_AREAS.map((area) => ({
+    "@type": "Place",
+    name: `${area.name}, Uttar Pradesh`,
+  })),
+  { "@type": "Country", name: "India" },
+];
 
 // The initial HTML and client-side navigation use the same catalogue of canonical pages.
 const pages: Record<string, Page> = {
   "/": {
     label: "Home",
-    title: "Digital Marketing & SEO Agency in Raebareli | Grow Karoo",
-    description: "Based in Lalganj, Raebareli, Grow Karoo helps businesses across India get enquiries through websites, local SEO, Meta ads and WhatsApp marketing.",
+    title: "Digital Marketing & SEO Agency in Lucknow & UP | Grow Karoo",
+    description: "Grow Karoo helps businesses in Lucknow (Gomti Nagar, Ashiyana), Raebareli, Kanpur & Prayagraj get enquiries via websites, local SEO, Meta ads & WhatsApp.",
   },
   "/about": {
     label: "About",

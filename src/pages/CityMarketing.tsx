@@ -35,6 +35,23 @@ export default function CityMarketing({ area }: { area: MarketingArea }) {
         <Reveal>
           <SectionHead eyebrow="Local campaign example" title={area.example} />
         </Reveal>
+        {area.localities && area.localities.length > 0 && (
+          <Reveal delay={0.05} className="mt-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-dust">
+              Key localities &amp; corridors covered
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {area.localities.map((loc) => (
+                <span
+                  key={loc}
+                  className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-bone"
+                >
+                  {loc}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        )}
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {area.services.map(([slug, action]) => {
             const service = getService(slug)!;
